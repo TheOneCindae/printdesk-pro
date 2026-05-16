@@ -1,10 +1,5 @@
-{
-  "version": 2,
-  "routes": [
-    { "src": "/_vercel/.*", "dest": "/_vercel/$1" },
-    { "src": "/(.*)", "dest": "/api/worker" }
   ]
-  ,
+}
   "functions": {
     "api/worker.*": {
       "runtime": "nodejs18.x"
