@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "routes": [
+    { "src": "/_vercel/.*", "dest": "/_vercel/$1" },
+    { "src": "/(.*)", "dest": "/api/worker" }
+  ]
+}
