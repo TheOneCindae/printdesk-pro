@@ -1,5 +1,3 @@
-export const config = { runtime: 'edge' };
-
 import './_env_shim';
 import { consumeLastCapturedError } from '../src/lib/error-capture';
 import { renderErrorPage } from '../src/lib/error-page';
