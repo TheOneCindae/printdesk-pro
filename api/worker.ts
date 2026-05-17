@@ -1,4 +1,4 @@
-import "./_env_shim";
+import "./_env_shim.js";
 import { consumeLastCapturedError } from "../src/lib/error-capture";
 import { renderErrorPage } from "../src/lib/error-page";
 
