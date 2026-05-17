@@ -1,3 +1,5 @@
+"use client";
+
 import { PageHeader } from "@/components/layout/PageHeader";
 import { OrderCard } from "@/components/orders/OrderCard";
 import { useOrders } from "@/hooks/useOrders";

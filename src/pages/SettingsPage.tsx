@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import { Bell, Users, Info, Plus } from "lucide-react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";

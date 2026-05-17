@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { Plus, Trash2, Edit2, Calendar, CheckCircle2, Clock } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";

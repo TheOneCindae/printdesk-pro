@@ -1,3 +1,5 @@
+"use client";
+
 import { Inbox } from "lucide-react";
 import type { Order } from "@/lib/types";
 import { formatINR } from "@/lib/pricing";

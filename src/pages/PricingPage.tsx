@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import { Save, RotateCcw } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";

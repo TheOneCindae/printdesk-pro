@@ -1,3 +1,5 @@
+"use client";
+
 import { TrendingUp, DollarSign, Zap, ShoppingCart } from "lucide-react";
 import type { Order } from "@/lib/types";
 import { useRevenueMetrics } from "@/hooks/useRevenueMetrics";

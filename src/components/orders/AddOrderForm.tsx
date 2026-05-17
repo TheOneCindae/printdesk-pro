@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { ChevronDown, Plus } from "lucide-react";
 import { useOrders } from "@/hooks/useOrders";
