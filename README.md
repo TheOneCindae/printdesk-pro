@@ -1,6 +1,6 @@
 # 🖨️ PrintDesk Pro - 3D Print Management System
 
-A full-stack web application for managing 3D print orders, pricing calculations, social media tracking, and team collaboration built with TanStack Start, React, Supabase, and Cloudflare Workers.
+A full-stack web application for managing 3D print orders, pricing calculations, social media tracking, and team collaboration built with Next.js, React, Supabase, and deployed on Vercel.
 
 ## ✨ Features
 
@@ -10,15 +10,15 @@ A full-stack web application for managing 3D print orders, pricing calculations,
 - 📸 **Social Media Integration** - Track Instagram posts
 - 👥 **Team Collaboration** - Send invitations and manage team members
 - 🔐 **Secure Authentication** - Supabase Auth with RLS
-- 🌐 **Global Deployment** - Cloudflare Workers edge deployment
+- 🌐 **Global Deployment** - Vercel edge functions
 
 ## 🛠️ Tech Stack
 
-- **Frontend**: React 18, TanStack Router, TanStack Query
+- **Frontend**: React 19, Next.js App Router, TanStack Query
 - **Styling**: Tailwind CSS, Radix UI
-- **Backend**: Node.js, TanStack Start
+- **Backend**: Next.js Server Actions
 - **Database**: Supabase (PostgreSQL)
-- **Deployment**: Cloudflare Workers
+- **Deployment**: Vercel
 - **Form Handling**: React Hook Form
 - **UI Components**: Shadcn/ui
 
@@ -29,7 +29,7 @@ A full-stack web application for managing 3D print orders, pricing calculations,
 - Node.js 18+
 - npm or yarn
 - Supabase account
-- Cloudflare account
+- Vercel account (optional for local dev)
 
 ### Installation
 
@@ -39,7 +39,7 @@ A full-stack web application for managing 3D print orders, pricing calculations,
 npm install
 ```
 
-1. **Setup Environment Variables**
+2. **Setup Environment Variables**
 
 ```bash
 cp .env.example .env.local
@@ -48,60 +48,44 @@ cp .env.example .env.local
 Update `.env.local` with your Supabase credentials:
 
 ```env
-VITE_SUPABASE_URL=https://your-project.supabase.co
-VITE_SUPABASE_PUBLISHABLE_KEY=your_anon_key
-SUPABASE_URL=https://your-project.supabase.co
-SUPABASE_PUBLISHABLE_KEY=your_anon_key
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_anon_key
 SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
 ```
 
-1. **Run Database Migrations**
-
-```bash
-cd supabase
-supabase db push
-cd ..
-```
-
-1. **Start Development Server**
+3. **Start Development Server**
 
 ```bash
 npm run dev
 ```
 
-Visit `http://localhost:5173`
+Visit `http://localhost:3000`
 
 ## 📦 Available Scripts
 
 ```bash
-npm run dev          # Start development server
-npm run build        # Build for production
-npm run preview      # Preview production build
-npm run lint         # Run ESLint
-npm run format       # Format code with Prettier
+npm run dev       # Start development server
+npm run build     # Build for production  
+npm start         # Run production server
+npm run lint      # Run ESLint
+npm run format    # Format code with Prettier
 ```
 
-## 🔗 API Endpoints
+## 🔗 Server Actions & API
 
-### Teams & Collaboration
+Business logic is handled via Next.js Server Actions located in `src/lib/`:
 
-- `GET /api/teams` - Get user's teams
-- `POST /api/teams` - Create new team
-- `POST /api/teams/invite` - Send team invitation
-- `POST /api/teams/accept-invite` - Accept invitation
-- `GET /api/teams/:id/members` - Get team members
+### Team Collaboration (`team-actions.ts`)
 
-### Orders
+- `getMyTeams()` - Get user's teams
+- `createTeam(data)` - Create new team
+- `sendTeamInvitation(data)` - Send team invitation
+- `acceptTeamInvitation(data)` - Accept invitation
+- `getTeamMembers(data)` - Get team members
 
-- `GET /api/orders` - List orders
-- `POST /api/orders` - Create order
-- `PUT /api/orders/:id` - Update order
-- `DELETE /api/orders/:id` - Delete order
+### Orders & Pricing
 
-### Pricing
-
-- `GET /api/pricing-rates` - Get pricing configuration
-- `PUT /api/pricing-rates` - Update pricing
+Order and pricing logic is handled client-side with Supabase queries. Add server actions as needed in `src/lib/`.
 
 ## 🗄️ Database Schema
 
@@ -122,31 +106,32 @@ npm run format       # Format code with Prettier
 
 ## 📝 Environment Variables
 
-| Variable                        | Environment | Required |
-| ------------------------------- | ----------- | -------- |
-| `VITE_SUPABASE_URL`             | Client      | Yes      |
-| `VITE_SUPABASE_PUBLISHABLE_KEY` | Client      | Yes      |
-| `SUPABASE_URL`                  | Server      | Yes      |
-| `SUPABASE_PUBLISHABLE_KEY`      | Server      | Yes      |
-| `SUPABASE_SERVICE_ROLE_KEY`     | Server      | Yes      |
+| Variable                          | Environment | Required | Notes                            |
+| --------------------------------- | ----------- | -------- | -------------------------------- |
+| `NEXT_PUBLIC_SUPABASE_URL`        | Client      | Yes      | Must have `NEXT_PUBLIC_` prefix  |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY`   | Client      | Yes      | Must have `NEXT_PUBLIC_` prefix  |
+| `SUPABASE_SERVICE_ROLE_KEY`       | Server      | Yes      | Server-only, never exposed       |
 
 ## 🚀 Deployment
 
 See [DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.md) for complete deployment instructions.
 
-### Quick Deploy to Cloudflare Workers
+### Quick Deploy to Vercel
 
 ```bash
-# 1. Build the app
-npm run build
+# 1. Push to GitHub
+git add .
+git commit -m "chore: ready for vercel"
+git push
 
-# 2. Login to Cloudflare
-npx wrangler login
+# 2. Import in Vercel
+# Go to https://vercel.com/new and import your GitHub repo
 
-# 3. Set secrets
-npx wrangler secret put SUPABASE_URL --env production
-npx wrangler secret put SUPABASE_PUBLISHABLE_KEY --env production
-npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY --env production
+# 3. Add environment variables in Vercel dashboard
+# - NEXT_PUBLIC_SUPABASE_URL
+# - NEXT_PUBLIC_SUPABASE_ANON_KEY  
+# - SUPABASE_SERVICE_ROLE_KEY
+```
 
 # 4. Deploy
 npx wrangler deploy --env production

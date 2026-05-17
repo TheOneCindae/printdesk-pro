@@ -1,4 +1,3 @@
-import { AppShell } from "@/components/layout/AppShell";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { OrderCard } from "@/components/orders/OrderCard";
 import { useOrders } from "@/hooks/useOrders";
@@ -15,7 +14,7 @@ export function QueuePage() {
 
   if (loading) {
     return (
-      <AppShell>
+      <>
         <PageHeader
           title="Queue"
           subtitle="Manage your print and delivery queues."
@@ -23,12 +22,12 @@ export function QueuePage() {
         <div className="flex items-center justify-center h-64">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
         </div>
-      </AppShell>
+      </>
     );
   }
 
   return (
-    <AppShell>
+    <>
       <PageHeader
         title="Queue"
         subtitle="Manage your print and delivery queues."
@@ -96,6 +95,6 @@ export function QueuePage() {
           </div>
         </div>
       </div>
-    </AppShell>
+    </>
   );
 }

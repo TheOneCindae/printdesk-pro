@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { AppShell } from "@/components/layout/AppShell";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { RevenueStats } from "@/components/dashboard/RevenueStats";
 import { PastOrdersTable } from "@/components/dashboard/PastOrdersTable";
@@ -19,7 +18,7 @@ export function DashboardPage() {
   }, [getDeliveredOrders]);
 
   return (
-    <AppShell>
+    <>
       <PageHeader title="Revenue Dashboard" subtitle="View your completed orders and revenue metrics." />
       <div className="space-y-6">
         <RevenueStats orders={deliveredOrders} />
@@ -34,6 +33,6 @@ export function DashboardPage() {
           )}
         </div>
       </div>
-    </AppShell>
+    </>
   );
 }

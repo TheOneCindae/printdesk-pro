@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
 import {
   Dialog,
   DialogContent,
@@ -22,7 +21,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { toast } from "@/lib/toast";
-import { sendTeamInvitation } from "@/lib/team-collaboration";
+import { sendTeamInvitation } from "@/lib/team-actions";
 
 interface TeamInviteFormProps {
   teamId: string;
@@ -33,11 +32,10 @@ export function TeamInviteForm({ teamId, onInviteSent }: TeamInviteFormProps) {
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState("");
   const [role, setRole] = useState("member");
-  const sendTeamInvitationFn = useServerFn(sendTeamInvitation);
 
   const { mutate: sendInvite, isPending } = useMutation({
     mutationFn: async ({ email, role }: { email: string; role: string }) => {
-      return sendTeamInvitationFn({ data: { teamId, email, role } });
+      return sendTeamInvitation({ teamId, email, role });
     },
     onSuccess: () => {
       toast.success("Invitation sent successfully");

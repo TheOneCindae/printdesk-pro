@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import { Bell, Users, Info, Plus } from "lucide-react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
-import { AppShell } from "@/components/layout/AppShell";
+
 import { PageHeader } from "@/components/layout/PageHeader";
 import { CURRENT_USER } from "@/lib/types";
 import { Button } from "@/components/ui/button";
@@ -10,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { TeamInviteForm } from "@/components/collaboration/TeamInviteForm";
 import { TeamMembers } from "@/components/collaboration/TeamMembers";
 import { TeamSelector } from "@/components/collaboration/TeamSelector";
-import { createTeam } from "@/lib/team-collaboration";
+import { createTeam } from "@/lib/team-actions";
 import { toast } from "@/lib/toast";
 
 const COLLABORATORS = [
@@ -26,10 +25,10 @@ export function SettingsPage() {
   const [selectedTeamId, setSelectedTeamId] = useState("");
   const [newTeamName, setNewTeamName] = useState("");
   const queryClient = useQueryClient();
-  const createTeamFn = useServerFn(createTeam);
+
 
   const { mutate: handleCreateTeam, isPending: isCreatingTeam } = useMutation({
-    mutationFn: async (name: string) => createTeamFn({ data: { name } }),
+    mutationFn: async (name: string) => createTeam({ name }),
     onSuccess: (result) => {
       toast.success("Team created successfully");
       setNewTeamName("");
@@ -53,7 +52,7 @@ export function SettingsPage() {
   };
 
   return (
-    <AppShell>
+    <>
       <PageHeader title="Settings" subtitle="Workspace preferences and team." />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -156,6 +155,6 @@ export function SettingsPage() {
           </div>
         </div>
       </div>
-    </AppShell>
+    </>
   );
 }

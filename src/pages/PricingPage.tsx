@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Save, RotateCcw } from "lucide-react";
-import { AppShell } from "@/components/layout/AppShell";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { usePricingRates } from "@/hooks/usePricingRates";
 import { calculatePrice, formatINR, DEFAULT_RATES } from "@/lib/pricing";
@@ -47,7 +46,7 @@ export function PricingPage() {
   };
 
   return (
-    <AppShell>
+    <>
       <PageHeader
         title="Pricing Rates"
         subtitle="Tune the manufacturing formula. Changes recalculate instantly."
@@ -131,7 +130,7 @@ export function PricingPage() {
           </div>
         </div>
       </div>
-    </AppShell>
+    </>
   );
 }
 

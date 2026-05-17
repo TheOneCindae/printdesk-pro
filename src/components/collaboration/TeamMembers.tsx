@@ -1,7 +1,6 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
 import {
   Table,
   TableBody,
@@ -12,7 +11,7 @@ import {
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { getTeamMembers } from "@/lib/team-collaboration";
+import { getTeamMembers } from "@/lib/team-actions";
 
 interface TeamMember {
   id: string;
@@ -27,12 +26,10 @@ interface TeamMembersProps {
 }
 
 export function TeamMembers({ teamId }: TeamMembersProps) {
-  const getTeamMembersFn = useServerFn(getTeamMembers);
-
   const { data: members, isLoading } = useQuery({
     queryKey: ["team-members", teamId],
     queryFn: async () => {
-      return getTeamMembersFn({ data: { teamId } }) as Promise<{ members: TeamMember[] }>;
+      return getTeamMembers({ teamId });
     },
   });
 

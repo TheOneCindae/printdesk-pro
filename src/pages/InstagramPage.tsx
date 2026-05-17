@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Plus, Trash2, Edit2, Calendar, CheckCircle2, Clock } from "lucide-react";
-import { AppShell } from "@/components/layout/AppShell";
 import { PageHeader } from "@/components/layout/PageHeader";
 import {
   useSocialMediaTracker,
@@ -78,7 +77,7 @@ export function InstagramPage() {
   };
 
   return (
-    <AppShell>
+    <>
       <PageHeader title="Social Media Tracker" subtitle="Plan and schedule your Instagram posts" />
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -252,6 +251,6 @@ export function InstagramPage() {
           </div>
         </div>
       </div>
-    </AppShell>
+    </>
   );
 }
