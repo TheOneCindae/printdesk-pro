@@ -29,7 +29,8 @@ async function getServerEntry() {
 
   // Fallback: attempt to import the package entry. This may pull in unsupported
   // modules for Edge runtimes; prefer the compiled bundle above.
-  const m = await import("@tanstack/react-start/server-entry");
+  const packageEntry = "@tanstack/react-start/server-entry";
+  const m = await import(packageEntry);
   return (m as any).default ?? m;
 }
 
