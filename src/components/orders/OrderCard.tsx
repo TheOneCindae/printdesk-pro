@@ -48,17 +48,13 @@ export function OrderCard({
 
   return (
     <Card
-      className={`transition-all duration-300 ${
-        flash ? "ring-2 ring-green-500 shadow-lg" : ""
-      }`}
+      className={`transition-all duration-300 ${flash ? "ring-2 ring-green-500 shadow-lg" : ""}`}
     >
       <CardHeader className="pb-2 space-y-2">
         <div className="flex items-start justify-between">
           <div>
             <h3 className="font-semibold text-lg">{order.customer_name}</h3>
-            <p className="text-sm text-muted-foreground line-clamp-2">
-              {order.item_description}
-            </p>
+            <p className="text-sm text-muted-foreground line-clamp-2">{order.item_description}</p>
           </div>
           <div className="text-right">
             <span className="text-lg font-bold text-green-600">
@@ -89,9 +85,7 @@ export function OrderCard({
         </div>
 
         {order.notes && (
-          <p className="text-xs text-muted-foreground bg-muted p-2 rounded">
-            {order.notes}
-          </p>
+          <p className="text-xs text-muted-foreground bg-muted p-2 rounded">{order.notes}</p>
         )}
 
         <div className="flex items-center gap-2 pt-2">
@@ -108,7 +102,11 @@ export function OrderCard({
             </Button>
           )}
           {showDeliverButton && (
-            <Button size="sm" onClick={handleDeliver} className="flex-1 bg-green-600 hover:bg-green-700">
+            <Button
+              size="sm"
+              onClick={handleDeliver}
+              className="flex-1 bg-green-600 hover:bg-green-700"
+            >
               <Truck className="h-4 w-4 mr-1" />
               Mark Delivered
             </Button>

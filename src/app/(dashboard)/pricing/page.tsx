@@ -1,5 +1,5 @@
-import { PricingPage } from '@/pages/PricingPage'
+import { PricingPage } from "@/views/PricingPage";
 
 export default function Page() {
-  return <PricingPage />
+  return <PricingPage />;
 }

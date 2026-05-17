@@ -21,7 +21,10 @@ export function DashboardPage() {
 
   return (
     <>
-      <PageHeader title="Revenue Dashboard" subtitle="View your completed orders and revenue metrics." />
+      <PageHeader
+        title="Revenue Dashboard"
+        subtitle="View your completed orders and revenue metrics."
+      />
       <div className="space-y-6">
         <RevenueStats orders={deliveredOrders} />
         <div>

@@ -3,12 +3,19 @@ import { Trash2, Inbox } from "lucide-react";
 import type { Order, OrderStatus } from "@/lib/types";
 import { formatINR } from "@/lib/pricing";
 
-const STATUSES: OrderStatus[] = ["pending", "printing", "done", "cancelled"];
+const STATUSES: OrderStatus[] = [
+  "pending",
+  "printing",
+  "ready_for_delivery",
+  "delivered",
+  "cancelled",
+];
 
 const statusStyle: Record<OrderStatus, string> = {
   pending: "bg-warning/15 text-warning border-warning/30",
   printing: "bg-primary/15 text-primary border-primary/30",
-  done: "bg-success/15 text-success border-success/30",
+  ready_for_delivery: "bg-secondary/20 text-secondary-foreground border-secondary/40",
+  delivered: "bg-success/15 text-success border-success/30",
   cancelled: "bg-muted text-muted-foreground border-border",
 };
 

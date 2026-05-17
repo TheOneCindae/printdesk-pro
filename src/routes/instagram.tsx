@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { InstagramPage } from "@/pages/InstagramPage";
+import { InstagramPage } from "@/views/InstagramPage";
 
 export const Route = createFileRoute("/instagram")({
   component: InstagramPage,

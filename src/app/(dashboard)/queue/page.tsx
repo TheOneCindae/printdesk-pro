@@ -1,5 +1,5 @@
-import { QueuePage } from '@/pages/QueuePage'
+import { QueuePage } from "@/views/QueuePage";
 
 export default function Page() {
-  return <QueuePage />
+  return <QueuePage />;
 }

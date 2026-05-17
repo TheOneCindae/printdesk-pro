@@ -28,7 +28,6 @@ export function SettingsPage() {
   const [newTeamName, setNewTeamName] = useState("");
   const queryClient = useQueryClient();
 
-
   const { mutate: handleCreateTeam, isPending: isCreatingTeam } = useMutation({
     mutationFn: async (name: string) => createTeam({ name }),
     onSuccess: (result) => {

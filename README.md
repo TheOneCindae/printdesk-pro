@@ -65,7 +65,7 @@ Visit `http://localhost:3000`
 
 ```bash
 npm run dev       # Start development server
-npm run build     # Build for production  
+npm run build     # Build for production
 npm start         # Run production server
 npm run lint      # Run ESLint
 npm run format    # Format code with Prettier
@@ -106,11 +106,11 @@ Order and pricing logic is handled client-side with Supabase queries. Add server
 
 ## 📝 Environment Variables
 
-| Variable                          | Environment | Required | Notes                            |
-| --------------------------------- | ----------- | -------- | -------------------------------- |
-| `NEXT_PUBLIC_SUPABASE_URL`        | Client      | Yes      | Must have `NEXT_PUBLIC_` prefix  |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY`   | Client      | Yes      | Must have `NEXT_PUBLIC_` prefix  |
-| `SUPABASE_SERVICE_ROLE_KEY`       | Server      | Yes      | Server-only, never exposed       |
+| Variable                        | Environment | Required | Notes                           |
+| ------------------------------- | ----------- | -------- | ------------------------------- |
+| `NEXT_PUBLIC_SUPABASE_URL`      | Client      | Yes      | Must have `NEXT_PUBLIC_` prefix |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Client      | Yes      | Must have `NEXT_PUBLIC_` prefix |
+| `SUPABASE_SERVICE_ROLE_KEY`     | Server      | Yes      | Server-only, never exposed      |
 
 ## 🚀 Deployment
 
@@ -129,31 +129,35 @@ git push
 
 # 3. Add environment variables in Vercel dashboard
 # - NEXT_PUBLIC_SUPABASE_URL
-# - NEXT_PUBLIC_SUPABASE_ANON_KEY  
+# - NEXT_PUBLIC_SUPABASE_ANON_KEY
 # - SUPABASE_SERVICE_ROLE_KEY
 ```
 
 # 4. Deploy
+
 npx wrangler deploy --env production
+
 ```
 
 ## 📂 Project Structure
 
 ```
+
 src/
-├── components/        # React components
-│   ├── ui/           # Shadcn UI components
-│   ├── dashboard/    # Dashboard components
-│   ├── orders/       # Order management
-│   └── collaboration/# Team collaboration
-├── routes/           # TanStack Router routes
-│   ├── api/         # API endpoints
-│   └── pages/       # Page routes
-├── hooks/            # Custom React hooks
-├── integrations/     # External integrations
-│   └── supabase/    # Supabase setup
-├── lib/              # Utilities
-└── pages/            # Page components
+├── components/ # React components
+│ ├── ui/ # Shadcn UI components
+│ ├── dashboard/ # Dashboard components
+│ ├── orders/ # Order management
+│ └── collaboration/# Team collaboration
+├── routes/ # TanStack Router routes
+│ ├── api/ # API endpoints
+│ └── pages/ # Page routes
+├── hooks/ # Custom React hooks
+├── integrations/ # External integrations
+│ └── supabase/ # Supabase setup
+├── lib/ # Utilities
+└── pages/ # Page components
+
 ```
 
 ## 🤝 Team Collaboration
@@ -215,3 +219,4 @@ For support, please create an issue in the GitHub repository.
 ---
 
 **Made with ❤️ for the 3D printing community**
+```

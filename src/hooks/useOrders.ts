@@ -58,29 +58,23 @@ export function useOrders() {
     const channel = supabase.channel(channelName);
 
     channel
-      .on(
-        "postgres_changes",
-        { event: "*", schema: "public", table: "orders" },
-        (payload) => {
-          if (payload.eventType === "INSERT") {
-            const row = payload.new as unknown as Order;
-            setOrders((prev) =>
-              prev.some((o) => o.id === row.id) ? prev : [row, ...prev]
-            );
-            if (!isFirst.current) {
-              flash(row.id);
-              toast.success(`New order from ${row.customer_name}`);
-            }
-          } else if (payload.eventType === "UPDATE") {
-            const row = payload.new as unknown as Order;
-            setOrders((prev) => prev.map((o) => (o.id === row.id ? row : o)));
+      .on("postgres_changes", { event: "*", schema: "public", table: "orders" }, (payload) => {
+        if (payload.eventType === "INSERT") {
+          const row = payload.new as unknown as Order;
+          setOrders((prev) => (prev.some((o) => o.id === row.id) ? prev : [row, ...prev]));
+          if (!isFirst.current) {
             flash(row.id);
-          } else if (payload.eventType === "DELETE") {
-            const oldRow = payload.old as { id: string };
-            setOrders((prev) => prev.filter((o) => o.id !== oldRow.id));
+            toast.success(`New order from ${row.customer_name}`);
           }
+        } else if (payload.eventType === "UPDATE") {
+          const row = payload.new as unknown as Order;
+          setOrders((prev) => prev.map((o) => (o.id === row.id ? row : o)));
+          flash(row.id);
+        } else if (payload.eventType === "DELETE") {
+          const oldRow = payload.old as { id: string };
+          setOrders((prev) => prev.filter((o) => o.id !== oldRow.id));
         }
-      )
+      })
       .subscribe((status, err) => {
         if (err) {
           console.error("Realtime subscription error:", err);
@@ -98,34 +92,21 @@ export function useOrders() {
     };
   }, [load]);
 
-  const create = useCallback(
-    async (input: Omit<Order, "id" | "created_at" | "updated_at">) => {
-      const { data, error } = await supabase
-        .from("orders")
-        .insert(input)
-        .select()
-        .single();
-      if (error) {
-        toast.error(error.message);
-        throw error;
-      }
-      toast.success("Order created");
-      return data as unknown as Order;
-    },
-    []
-  );
+  const create = useCallback(async (input: Omit<Order, "id" | "created_at" | "updated_at">) => {
+    const { data, error } = await supabase.from("orders").insert(input).select().single();
+    if (error) {
+      toast.error(error.message);
+      throw error;
+    }
+    toast.success("Order created");
+    return data as unknown as Order;
+  }, []);
 
-  const updateStatus = useCallback(
-    async (id: string, status: OrderStatus) => {
-      setOrders((prev) => prev.map((o) => (o.id === id ? { ...o, status } : o)));
-      const { error } = await supabase
-        .from("orders")
-        .update({ status })
-        .eq("id", id);
-      if (error) toast.error(error.message);
-    },
-    []
-  );
+  const updateStatus = useCallback(async (id: string, status: OrderStatus) => {
+    setOrders((prev) => prev.map((o) => (o.id === id ? { ...o, status } : o)));
+    const { error } = await supabase.from("orders").update({ status }).eq("id", id);
+    if (error) toast.error(error.message);
+  }, []);
 
   const remove = useCallback(
     async (id: string) => {
@@ -139,24 +120,18 @@ export function useOrders() {
         toast.success("Order deleted");
       }
     },
-    [orders]
+    [orders],
   );
 
-  const markDelivered = useCallback(
-    async (id: string) => {
-      setOrders((prev) => prev.filter((o) => o.id !== id));
-      const { error } = await supabase
-        .from("orders")
-        .update({ status: "delivered" })
-        .eq("id", id);
-      if (error) {
-        toast.error("Failed to mark as delivered.");
-        throw error;
-      }
-      toast.success("Order delivered!");
-    },
-    []
-  );
+  const markDelivered = useCallback(async (id: string) => {
+    setOrders((prev) => prev.filter((o) => o.id !== id));
+    const { error } = await supabase.from("orders").update({ status: "delivered" }).eq("id", id);
+    if (error) {
+      toast.error("Failed to mark as delivered.");
+      throw error;
+    }
+    toast.success("Order delivered!");
+  }, []);
 
   const getDeliveredOrders = useCallback(async () => {
     const { data, error } = await supabase
@@ -168,5 +143,14 @@ export function useOrders() {
     return data as unknown as Order[];
   }, []);
 
-  return { orders, loading, create, updateStatus, remove, markDelivered, getDeliveredOrders, flashIds };
+  return {
+    orders,
+    loading,
+    create,
+    updateStatus,
+    remove,
+    markDelivered,
+    getDeliveredOrders,
+    flashIds,
+  };
 }

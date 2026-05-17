@@ -13,7 +13,11 @@ export function usePricingRates() {
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const { data, error } = await supabase.from("pricing_rates").select("*").limit(1).maybeSingle();
+      const { data, error } = await supabase
+        .from("pricing_rates")
+        .select("*")
+        .limit(1)
+        .maybeSingle();
       if (error) {
         console.error("Failed to load pricing rates:", error);
         // keep DEFAULT_RATES

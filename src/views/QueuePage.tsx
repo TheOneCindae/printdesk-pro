@@ -9,18 +9,13 @@ import { Package, Truck } from "lucide-react";
 export function QueuePage() {
   const { orders, loading, updateStatus, markDelivered, flashIds } = useOrders();
 
-  const printerQueue = orders.filter(
-    (o) => o.status === "pending" || o.status === "printing"
-  );
+  const printerQueue = orders.filter((o) => o.status === "pending" || o.status === "printing");
   const deliveryQueue = orders.filter((o) => o.status === "ready_for_delivery");
 
   if (loading) {
     return (
       <>
-        <PageHeader
-          title="Queue"
-          subtitle="Manage your print and delivery queues."
-        />
+        <PageHeader title="Queue" subtitle="Manage your print and delivery queues." />
         <div className="flex items-center justify-center h-64">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
         </div>
@@ -30,10 +25,7 @@ export function QueuePage() {
 
   return (
     <>
-      <PageHeader
-        title="Queue"
-        subtitle="Manage your print and delivery queues."
-      />
+      <PageHeader title="Queue" subtitle="Manage your print and delivery queues." />
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Printer Queue */}
         <div className="space-y-4">
