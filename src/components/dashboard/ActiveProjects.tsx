@@ -26,7 +26,7 @@ export function ActiveProjects() {
       <div className="flex-1 overflow-y-auto space-y-3 pr-2">
         {DUMMY_PROJECTS.map((project) => {
           let statusStyles = "";
-          let statusLabel = project.status;
+          let statusLabel: string = project.status;
 
           if (project.status === "queued") {
             statusStyles = "bg-yellow-500/10 text-yellow-400";
