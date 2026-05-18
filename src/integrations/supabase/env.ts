@@ -13,6 +13,12 @@ function readProcessEnv(): RuntimeEnv {
   return typeof process !== "undefined" && process.env ? process.env : {};
 }
 
+function readWindowEnv(key: string): string | undefined {
+  if (typeof window === "undefined") return undefined;
+  const w = window as unknown as Record<string, string | undefined>;
+  return w[key];
+}
+
 export function getSupabasePublicConfig() {
   const processEnv = readProcessEnv();
 
@@ -23,7 +29,7 @@ export function getSupabasePublicConfig() {
     // fallback to read from processEnv in non-bundled environments
     processEnv[SUPABASE_URL_KEYS[0]] || processEnv[SUPABASE_URL_KEYS[1]] ||
     // final fallback: check for values exposed on the global/window (useful in some runtimes)
-    (typeof window !== "undefined" ? (window as any).NEXT_PUBLIC_SUPABASE_URL || (window as any).SUPABASE_URL : undefined);
+    readWindowEnv(SUPABASE_URL_KEYS[0]) || readWindowEnv(SUPABASE_URL_KEYS[1]);
 
   const publishableKey =
     (typeof process !== "undefined" && process.env && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) ||
@@ -34,9 +40,10 @@ export function getSupabasePublicConfig() {
     processEnv[SUPABASE_PUBLISHABLE_KEY_KEYS[1]] ||
     processEnv[SUPABASE_PUBLISHABLE_KEY_KEYS[2]] ||
     processEnv[SUPABASE_PUBLISHABLE_KEY_KEYS[3]] ||
-    (typeof window !== "undefined"
-      ? (window as any).NEXT_PUBLIC_SUPABASE_ANON_KEY || (window as any).NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || (window as any).SUPABASE_ANON_KEY || (window as any).SUPABASE_PUBLISHABLE_KEY
-      : undefined);
+    readWindowEnv(SUPABASE_PUBLISHABLE_KEY_KEYS[0]) ||
+    readWindowEnv(SUPABASE_PUBLISHABLE_KEY_KEYS[1]) ||
+    readWindowEnv(SUPABASE_PUBLISHABLE_KEY_KEYS[2]) ||
+    readWindowEnv(SUPABASE_PUBLISHABLE_KEY_KEYS[3]);
 
   if (!url) {
     throw missingSupabaseEnvError(SUPABASE_URL_KEYS);
@@ -62,12 +69,12 @@ export function getSupabaseAdminConfig() {
     (typeof process !== "undefined" && process.env && process.env.SUPABASE_URL) ||
     processEnv[SUPABASE_URL_KEYS[0]] ||
     processEnv[SUPABASE_URL_KEYS[1]] ||
-    (typeof window !== "undefined" ? (window as any).NEXT_PUBLIC_SUPABASE_URL || (window as any).SUPABASE_URL : undefined);
+    readWindowEnv(SUPABASE_URL_KEYS[0]) || readWindowEnv(SUPABASE_URL_KEYS[1]);
 
   const serviceRoleKey =
     (typeof process !== "undefined" && process.env && process.env.SUPABASE_SERVICE_ROLE_KEY) ||
     processEnv[SUPABASE_SERVICE_ROLE_KEY_KEYS[0]] ||
-    (typeof window !== "undefined" ? (window as any).SUPABASE_SERVICE_ROLE_KEY : undefined);
+    readWindowEnv(SUPABASE_SERVICE_ROLE_KEY_KEYS[0]);
 
   if (!url) {
     throw missingSupabaseEnvError(SUPABASE_URL_KEYS);
