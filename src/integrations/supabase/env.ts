@@ -16,22 +16,27 @@ function readProcessEnv(): RuntimeEnv {
 export function getSupabasePublicConfig() {
   const processEnv = readProcessEnv();
 
-  let url: string | undefined;
-  let publishableKey: string | undefined;
+  const url =
+    // prefer explicit NEXT_PUBLIC runtime keys (these are inlined by bundlers)
+    (typeof process !== "undefined" && process.env && process.env.NEXT_PUBLIC_SUPABASE_URL) ||
+    (typeof process !== "undefined" && process.env && process.env.SUPABASE_URL) ||
+    // fallback to read from processEnv in non-bundled environments
+    processEnv[SUPABASE_URL_KEYS[0]] || processEnv[SUPABASE_URL_KEYS[1]] ||
+    // final fallback: check for values exposed on the global/window (useful in some runtimes)
+    (typeof window !== "undefined" ? (window as any).NEXT_PUBLIC_SUPABASE_URL || (window as any).SUPABASE_URL : undefined);
 
-  for (const key of SUPABASE_URL_KEYS) {
-    if (processEnv[key]) {
-      url = processEnv[key];
-      break;
-    }
-  }
-
-  for (const key of SUPABASE_PUBLISHABLE_KEY_KEYS) {
-    if (processEnv[key]) {
-      publishableKey = processEnv[key];
-      break;
-    }
-  }
+  const publishableKey =
+    (typeof process !== "undefined" && process.env && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) ||
+    (typeof process !== "undefined" && process.env && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) ||
+    (typeof process !== "undefined" && process.env && process.env.SUPABASE_ANON_KEY) ||
+    (typeof process !== "undefined" && process.env && process.env.SUPABASE_PUBLISHABLE_KEY) ||
+    processEnv[SUPABASE_PUBLISHABLE_KEY_KEYS[0]] ||
+    processEnv[SUPABASE_PUBLISHABLE_KEY_KEYS[1]] ||
+    processEnv[SUPABASE_PUBLISHABLE_KEY_KEYS[2]] ||
+    processEnv[SUPABASE_PUBLISHABLE_KEY_KEYS[3]] ||
+    (typeof window !== "undefined"
+      ? (window as any).NEXT_PUBLIC_SUPABASE_ANON_KEY || (window as any).NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || (window as any).SUPABASE_ANON_KEY || (window as any).SUPABASE_PUBLISHABLE_KEY
+      : undefined);
 
   if (!url) {
     throw missingSupabaseEnvError(SUPABASE_URL_KEYS);
@@ -52,23 +57,17 @@ function missingSupabaseEnvError(keys: readonly string[]): Error {
 
 export function getSupabaseAdminConfig() {
   const processEnv = readProcessEnv();
+  const url =
+    (typeof process !== "undefined" && process.env && process.env.NEXT_PUBLIC_SUPABASE_URL) ||
+    (typeof process !== "undefined" && process.env && process.env.SUPABASE_URL) ||
+    processEnv[SUPABASE_URL_KEYS[0]] ||
+    processEnv[SUPABASE_URL_KEYS[1]] ||
+    (typeof window !== "undefined" ? (window as any).NEXT_PUBLIC_SUPABASE_URL || (window as any).SUPABASE_URL : undefined);
 
-  let url: string | undefined;
-  let serviceRoleKey: string | undefined;
-
-  for (const key of SUPABASE_URL_KEYS) {
-    if (processEnv[key]) {
-      url = processEnv[key];
-      break;
-    }
-  }
-
-  for (const key of SUPABASE_SERVICE_ROLE_KEY_KEYS) {
-    if (processEnv[key]) {
-      serviceRoleKey = processEnv[key];
-      break;
-    }
-  }
+  const serviceRoleKey =
+    (typeof process !== "undefined" && process.env && process.env.SUPABASE_SERVICE_ROLE_KEY) ||
+    processEnv[SUPABASE_SERVICE_ROLE_KEY_KEYS[0]] ||
+    (typeof window !== "undefined" ? (window as any).SUPABASE_SERVICE_ROLE_KEY : undefined);
 
   if (!url) {
     throw missingSupabaseEnvError(SUPABASE_URL_KEYS);

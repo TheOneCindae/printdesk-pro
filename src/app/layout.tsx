@@ -1,8 +1,6 @@
 import type { Metadata } from 'next'
 import React from 'react'
-import { QueryClientProvider } from '@tanstack/react-query'
-import { Toaster } from 'sonner'
-import { createQueryClient } from '@/lib/query-client'
+import { AppProviders } from '@/components/providers/AppProviders'
 import '@/styles.css'
 
 export const metadata: Metadata = {
@@ -19,8 +17,6 @@ export const metadata: Metadata = {
     card: 'summary',
   },
 }
-
-const queryClient = createQueryClient()
 
 export default function RootLayout({
   children,
@@ -44,10 +40,9 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <QueryClientProvider client={queryClient}>
+        <AppProviders>
           {children}
-          <Toaster />
-        </QueryClientProvider>
+        </AppProviders>
       </body>
     </html>
   )
