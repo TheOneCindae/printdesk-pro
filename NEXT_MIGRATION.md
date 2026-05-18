@@ -5,13 +5,15 @@ This project has been successfully migrated from **TanStack Start + Cloudflare W
 ## What Changed
 
 ### Removed
+
 - ❌ Cloudflare Workers setup (`wrangler.jsonc`, `src/server.ts`, `src/start.ts`)
 - ❌ TanStack Router file-based routing (`src/routes/*`)
 - ❌ Vite build config
 - ❌ TanStack Start server-side rendering
 - ❌ `useServerFn` hooks (replaced with Server Actions)
 
-### Added  
+### Added
+
 - ✅ Next.js 15 App Router (`src/app/*`)
 - ✅ Server Actions for backend logic
 - ✅ Vercel deployment config (`vercel.json`)
@@ -19,6 +21,7 @@ This project has been successfully migrated from **TanStack Start + Cloudflare W
 - ✅ Updated TypeScript config for Next.js
 
 ### Migrated
+
 - ✅ All UI components, hooks, and utilities
 - ✅ Supabase integration (updated env vars)
 - ✅ Team collaboration features (now using Server Actions)
@@ -73,6 +76,7 @@ npm start
 ## Deployment to Vercel
 
 1. **Push to GitHub**:
+
    ```bash
    git add .
    git commit -m "chore: migrate to Next.js"
@@ -100,14 +104,16 @@ npm start
 Server functions have been replaced with Next.js Server Actions:
 
 ### Old (TanStack)
+
 ```tsx
 const sendTeamInvitationFn = useServerFn(sendTeamInvitation);
 await sendTeamInvitationFn({ data: { teamId, email, role } });
 ```
 
 ### New (Next.js)
+
 ```tsx
-import { sendTeamInvitation } from '@/lib/team-actions'
+import { sendTeamInvitation } from "@/lib/team-actions";
 // In a Client Component:
 await sendTeamInvitation({ teamId, email, role });
 ```
@@ -118,12 +124,12 @@ Server Actions are located in `src/lib/team-actions.ts` and marked with `'use se
 
 Routes now follow Next.js conventions:
 
-| Old (TanStack)        | New (Next.js)               |
-| --------------------- | --------------------------- |
-| `/dashboard`          | `src/app/(dashboard)/dashboard/page.tsx` |
-| `/orders`             | `src/app/(dashboard)/orders/page.tsx`    |
-| `/api/teams`          | `src/app/api/teams/route.ts` |
-| `/api/teams/invite`   | `src/app/api/teams/invite/route.ts`      |
+| Old (TanStack)      | New (Next.js)                            |
+| ------------------- | ---------------------------------------- |
+| `/dashboard`        | `src/app/(dashboard)/dashboard/page.tsx` |
+| `/orders`           | `src/app/(dashboard)/orders/page.tsx`    |
+| `/api/teams`        | `src/app/api/teams/route.ts`             |
+| `/api/teams/invite` | `src/app/api/teams/invite/route.ts`      |
 
 Pages are grouped under `(dashboard)` layout which includes the AppShell navigation.
 
