@@ -51,6 +51,28 @@ export function calculatePrice(input: PricingInput, rates: PricingRates): Pricin
   };
 }
 
+export function calculateActualCostAndProfit(params: {
+  base_production_cost: number;
+  failure_waste_grams: number;
+  filament_cost_per_gram: number;
+  delivery_charge: number;
+  final_sold_price: number;
+}): {
+  failure_cost: number;
+  actual_production_cost: number;
+  actual_profit: number;
+} {
+  const failure_cost = params.failure_waste_grams * params.filament_cost_per_gram;
+  const actual_production_cost = params.base_production_cost + failure_cost + params.delivery_charge;
+  const actual_profit = params.final_sold_price - actual_production_cost;
+
+  return {
+    failure_cost,
+    actual_production_cost,
+    actual_profit,
+  };
+}
+
 export const DEFAULT_RATES: PricingRates = {
   filament_cost_per_gram: 2.5,
   machine_rate_per_hour: 30,

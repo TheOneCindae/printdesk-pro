@@ -38,25 +38,26 @@ export function PastOrdersTable({ orders }: { orders: Order[] }) {
             {orders.map((o) => {
               const pricing = calculatePrice(
                 {
-                  filament_grams: o.filament_grams,
-                  print_hours: o.print_hours,
+                  filament_grams: o.filament_grams || o.estimated_filament_grams || 0,
+                  print_hours: o.print_hours || o.print_time_hours || 0,
                 },
                 rates,
               );
-              const profit = o.final_price - pricing.manufacturing_cost;
-              const margin = ((profit / o.final_price) * 100).toFixed(1);
+              const finalPrice = o.final_price ?? o.final_sold_price ?? 0;
+              const profit = finalPrice - pricing.manufacturing_cost;
+              const margin = finalPrice > 0 ? ((profit / finalPrice) * 100).toFixed(1) : "0.0";
 
               return (
                 <tr key={o.id} className="border-t border-border">
                   <td className="px-4 py-3 font-medium">{o.customer_name}</td>
                   <td className="px-4 py-3 max-w-[200px] truncate text-muted-foreground">
-                    <div className="truncate">{o.item_description}</div>
+                    <div className="truncate">{o.item_description || o.product_name}</div>
                     <div className="text-[11px] font-mono text-muted-foreground">
-                      {Number(o.filament_grams)}g · {Number(o.print_hours)}h
+                      {Number(o.filament_grams || o.estimated_filament_grams || 0)}g · {Number(o.print_hours || o.print_time_hours || 0)}h
                     </div>
                   </td>
                   <td className="px-4 py-3 text-right font-mono font-semibold text-success">
-                    {formatINR(Number(o.final_price))}
+                    {formatINR(Number(o.final_price ?? o.final_sold_price ?? 0))}
                   </td>
                   <td className="px-4 py-3 text-right font-mono text-muted-foreground">
                     {formatINR(pricing.manufacturing_cost)}
