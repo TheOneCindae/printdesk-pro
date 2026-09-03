@@ -21,6 +21,8 @@ export interface Order {
   product_description?: string;
   stl_file?: string;
   preview_image?: string;
+  suggested_price: number;
+  final_price: number;
   estimated_price: number;
   final_sold_price: number;
   estimated_filament_grams: number;
@@ -45,7 +47,18 @@ export interface Order {
   notes?: string | null;
   filament_grams?: number;
   print_hours?: number;
-  final_price?: number;
+
+  // Future Compatibility Fields
+  discount_amount?: number;
+  discount_type?: "flat" | "percentage";
+  coupon_code?: string;
+  wholesale_tier?: string;
+  negotiation_history?: Array<{
+    price: number;
+    date: string;
+    note?: string;
+  }>;
+  is_repeat_customer?: boolean;
 }
 
 export interface OrderStatusHistory {

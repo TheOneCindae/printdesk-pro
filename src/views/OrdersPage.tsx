@@ -319,13 +319,18 @@ export function OrdersPage() {
                           {/* Financials (Sold vs Profit) */}
                           <td className="p-4">
                             <div className="font-bold text-foreground">
-                              {formatINR(order.final_sold_price)}
+                              {formatINR(order.final_price ?? order.final_sold_price ?? 0)}
                             </div>
-                            <div className="text-[10px] text-muted-foreground mt-0.5">
-                              Profit:{" "}
-                              <span className={order.actual_profit > 0 ? "text-primary" : "text-rose-400"}>
-                                {formatINR(order.actual_profit)}
-                              </span>
+                            <div className="text-[10px] text-muted-foreground mt-0.5 flex flex-col gap-0.5">
+                              <div>
+                                Suggested: {formatINR(order.suggested_price ?? order.estimated_price ?? 0)}
+                              </div>
+                              <div>
+                                Profit:{" "}
+                                <span className={order.actual_profit > 0 ? "text-primary" : "text-rose-400 font-semibold"}>
+                                  {formatINR(order.actual_profit)}
+                                </span>
+                              </div>
                             </div>
                           </td>
 

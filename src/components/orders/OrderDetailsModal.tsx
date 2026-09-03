@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { formatINR, calculatePrice } from "@/lib/pricing";
 import { STATUS_DETAILS, isValidTransition } from "@/lib/workflow";
 import { usePricingRates } from "@/hooks/usePricingRates";
@@ -49,6 +49,25 @@ export function OrderDetailsModal({
   const [actualFilament, setActualFilament] = useState(order.actual_filament_used || order.filament_grams || 0);
   const [actualPrintHours, setActualPrintHours] = useState(order.print_time_hours || order.print_hours || 0);
   const [baseCostInput, setBaseCostInput] = useState(order.base_production_cost || 0);
+  const [deliveryInput, setDeliveryInput] = useState(order.delivery_charge || 0);
+
+  const [overrideSuggested, setOverrideSuggested] = useState(false);
+  const [suggestedPriceInput, setSuggestedPriceInput] = useState(order.suggested_price || order.estimated_price || 0);
+  const [finalPriceInput, setFinalPriceInput] = useState(order.final_price || order.final_sold_price || 0);
+  const [finalPriceEdited, setFinalPriceEdited] = useState(false);
+
+  const autoSuggestedPrice = Math.ceil(baseCostInput * (1 + rates.profit_margin_pct / 100));
+  const suggestedPrice = overrideSuggested ? suggestedPriceInput : autoSuggestedPrice;
+  const finalPrice = finalPriceEdited ? finalPriceInput : suggestedPrice;
+
+  useEffect(() => {
+    setSuggestedPriceInput(order.suggested_price || order.estimated_price || 0);
+    setFinalPriceInput(order.final_price || order.final_sold_price || 0);
+    setBaseCostInput(order.base_production_cost || 0);
+    setActualFilament(order.actual_filament_used || order.filament_grams || 0);
+    setActualPrintHours(order.print_time_hours || order.print_hours || 0);
+    setDeliveryInput(order.delivery_charge || 0);
+  }, [order.id, order.suggested_price, order.estimated_price, order.final_price, order.final_sold_price, order.base_production_cost, order.actual_filament_used, order.filament_grams, order.print_time_hours, order.print_hours, order.delivery_charge]);
 
   const handleAutoCalc = () => {
     const pricing = calculatePrice(
@@ -92,7 +111,6 @@ export function OrderDetailsModal({
     const address = formData.get("customer_address") as string;
     const pName = formData.get("product_name") as string;
     const pDesc = formData.get("product_description") as string;
-    const price = parseFloat(formData.get("final_sold_price") as string) || 0;
     const delivery = parseFloat(formData.get("delivery_charge") as string) || 0;
     const priority = formData.get("priority") as any;
     const printer = formData.get("printer_assigned") as string;
@@ -103,7 +121,8 @@ export function OrderDetailsModal({
 
     const failureCost = Number(order.failure_cost);
     const actualProductionCost = baseProductionCost + failureCost + delivery;
-    const actualProfit = price - actualProductionCost;
+    const actualProfit = finalPrice - actualProductionCost;
+    const estimatedProfit = suggestedPrice - baseProductionCost;
 
     const updates: Partial<Order> = {
       customer_name: name,
@@ -111,19 +130,25 @@ export function OrderDetailsModal({
       customer_address: address,
       product_name: pName,
       product_description: pDesc,
-      final_sold_price: price,
+      suggested_price: suggestedPrice,
+      final_price: finalPrice,
+      estimated_price: suggestedPrice,
+      final_sold_price: finalPrice,
       delivery_charge: delivery,
       actual_filament_used: actualFilament,
       print_time_hours: actualPrintHours,
       base_production_cost: baseProductionCost,
       actual_production_cost: actualProductionCost,
       actual_profit: actualProfit,
+      estimated_profit: estimatedProfit,
       priority,
       printer_assigned: printer === "Unassigned" ? undefined : printer,
     };
 
     await updateOrder(order.id, updates, editNotes.trim() || "General order details updated.");
     setEditNotes("");
+    setFinalPriceEdited(false);
+    setOverrideSuggested(false);
   };
 
   return (
@@ -231,17 +256,72 @@ export function OrderDetailsModal({
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {/* Suggested Price Field */}
                 <div>
-                  <label className="text-[10px] font-mono text-muted-foreground mb-1 block">Final Sold Price (INR)</label>
+                  <div className="flex items-center justify-between mb-1">
+                    <label className="text-[10px] font-mono text-muted-foreground mb-0">
+                      Suggested Price (INR)
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setOverrideSuggested(!overrideSuggested);
+                        if (!overrideSuggested) {
+                          setSuggestedPriceInput(autoSuggestedPrice);
+                        }
+                      }}
+                      className="text-[9px] font-mono text-primary flex items-center gap-1 hover:underline select-none"
+                    >
+                      {overrideSuggested ? "🔓 Override" : "🔒 Auto"}
+                    </button>
+                  </div>
                   <input
                     type="number"
                     min="0"
                     className="pd-input font-mono"
-                    name="final_sold_price"
-                    defaultValue={order.final_sold_price}
+                    name="suggested_price"
+                    value={overrideSuggested ? suggestedPriceInput : autoSuggestedPrice}
+                    onChange={(e) => setSuggestedPriceInput(parseFloat(e.target.value) || 0)}
+                    readOnly={!overrideSuggested}
                   />
                 </div>
 
+                {/* Final Selling Price Field */}
+                <div>
+                  <div className="flex items-center justify-between mb-1">
+                    <label className="text-[10px] font-mono text-muted-foreground mb-0">
+                      Final Selling Price (INR)
+                    </label>
+                    {finalPriceEdited && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setFinalPriceEdited(false);
+                          setFinalPriceInput(suggestedPrice);
+                        }}
+                        className="text-[9px] font-mono text-primary hover:underline select-none"
+                      >
+                        Reset
+                      </button>
+                    )}
+                  </div>
+                  <input
+                    type="number"
+                    min="0"
+                    className="pd-input font-mono"
+                    name="final_price"
+                    value={finalPriceEdited ? finalPriceInput : suggestedPrice}
+                    onChange={(e) => {
+                      setFinalPriceEdited(true);
+                      setFinalPriceInput(parseFloat(e.target.value) || 0);
+                    }}
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {/* Delivery Cost Field */}
                 <div>
                   <label className="text-[10px] font-mono text-muted-foreground mb-1 block">Delivery Cost (INR)</label>
                   <input
@@ -249,8 +329,13 @@ export function OrderDetailsModal({
                     min="0"
                     className="pd-input font-mono"
                     name="delivery_charge"
-                    defaultValue={order.delivery_charge}
+                    value={deliveryInput}
+                    onChange={(e) => setDeliveryInput(parseFloat(e.target.value) || 0)}
                   />
+                </div>
+                
+                <div className="flex items-end text-[9px] text-muted-foreground font-mono pb-2.5">
+                  <span>ℹ️ Suggested price updates live as manufacturing params edit.</span>
                 </div>
               </div>
 
@@ -314,35 +399,97 @@ export function OrderDetailsModal({
               </div>
 
               {/* Pricing Telemetry Indicators */}
-              <div className="bg-zinc-950 border border-border/20 rounded p-4 space-y-3 font-mono text-xs">
-                <div className="text-[10px] text-muted-foreground uppercase border-b border-border/10 pb-1.5">
-                  Telemetry Cost Ledger
-                </div>
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <span className="text-muted-foreground">Est Price:</span>{" "}
-                    <span className="text-foreground">{formatINR(order.estimated_price)}</span>
+              {(() => {
+                const failureCost = Number(order.failure_cost || 0);
+                const totalCost = baseCostInput + failureCost + deliveryInput;
+                const profitEst = suggestedPrice - baseCostInput;
+                const profitAct = finalPrice - totalCost;
+                const profitDiff = profitAct - profitEst;
+                
+                const marginPct = finalPrice > 0 ? (profitAct / finalPrice) * 100 : -100;
+                let borderClass = "border-border/20";
+                let bgClass = "bg-zinc-950/40";
+                let titleColor = "text-muted-foreground";
+                let statusLabel = "Neutral";
+                
+                if (profitAct < 0) {
+                  borderClass = "border-rose-500/30";
+                  bgClass = "bg-rose-950/10";
+                  titleColor = "text-rose-400";
+                  statusLabel = "LOSS";
+                } else if (marginPct < 15) {
+                  borderClass = "border-yellow-500/30";
+                  bgClass = "bg-yellow-950/10";
+                  titleColor = "text-yellow-500";
+                  statusLabel = "LOW MARGIN";
+                } else {
+                  borderClass = "border-emerald-500/30";
+                  bgClass = "bg-emerald-950/10";
+                  titleColor = "text-emerald-400";
+                  statusLabel = "PROFITABLE";
+                }
+
+                return (
+                  <div className={`border rounded p-4 font-mono text-xs space-y-3 transition-colors ${borderClass} ${bgClass}`}>
+                    <div className="flex justify-between items-center text-[10px] text-muted-foreground uppercase border-b border-border/10 pb-1.5">
+                      <span>Pricing Telemetry Ledger</span>
+                      <span className={`font-bold px-1.5 py-0.5 rounded border border-current bg-zinc-900 ${titleColor}`}>
+                        {statusLabel}
+                      </span>
+                    </div>
+                    
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                      <div>
+                        <span className="text-muted-foreground block mb-0.5">Base Mfg Cost:</span>
+                        <span className="font-semibold text-foreground">{formatINR(baseCostInput)}</span>
+                      </div>
+                      <div>
+                        <span className="text-muted-foreground block mb-0.5">Suggested Price:</span>
+                        <span className="font-semibold text-foreground">{formatINR(suggestedPrice)}</span>
+                      </div>
+                      <div>
+                        <span className="text-muted-foreground block mb-0.5">Final Selling:</span>
+                        <span className="font-semibold text-foreground">{formatINR(finalPrice)}</span>
+                      </div>
+                      <div>
+                        <span className="text-muted-foreground block mb-0.5">Fail Waste Cost:</span>
+                        <span className="font-semibold text-rose-400">{formatINR(failureCost)}</span>
+                      </div>
+                      <div>
+                        <span className="text-muted-foreground block mb-0.5">Total Actual Cost:</span>
+                        <span className="font-semibold text-foreground">{formatINR(totalCost)}</span>
+                      </div>
+                      <div>
+                        <span className="text-muted-foreground block mb-0.5">Profit Difference:</span>
+                        <span className={`font-semibold ${profitDiff >= 0 ? "text-emerald-400" : "text-rose-400"}`}>
+                          {profitDiff >= 0 ? "+" : ""}{formatINR(profitDiff)}
+                        </span>
+                      </div>
+                    </div>
+
+                    {profitAct < 0 && (
+                      <div className="bg-rose-500/10 border border-rose-500/20 text-rose-400 rounded p-2 text-[10px] flex items-center gap-1.5">
+                        <span>⚠️</span>
+                        <strong>Warning:</strong> Selling at a loss!
+                      </div>
+                    )}
+
+                    <div className="border-t border-border/10 pt-2.5 flex flex-wrap items-center justify-between gap-4">
+                      <div>
+                        <span className="text-muted-foreground">Est. Profit (Suggested):</span>{" "}
+                        <span className="font-bold text-foreground">{formatINR(profitEst)}</span>
+                      </div>
+                      <div className="text-sm">
+                        <span className="text-muted-foreground font-semibold">Actual Net Profit:</span>{" "}
+                        <span className={`font-bold ${titleColor}`}>{formatINR(profitAct)}</span>
+                        {finalPrice > 0 && (
+                          <span className={`text-xs ml-1.5 font-normal ${titleColor}`}>({marginPct.toFixed(0)}% margin)</span>
+                        )}
+                      </div>
+                    </div>
                   </div>
-                  <div>
-                    <span className="text-muted-foreground">Base Mfg Cost:</span>{" "}
-                    <span className="text-foreground">{formatINR(order.base_production_cost)}</span>
-                  </div>
-                  <div>
-                    <span className="text-muted-foreground">Fail Waste Cost:</span>{" "}
-                    <span className="text-rose-400">{formatINR(order.failure_cost)}</span>
-                  </div>
-                  <div>
-                    <span className="text-muted-foreground">Total Actual Cost:</span>{" "}
-                    <span className="text-foreground">{formatINR(order.actual_production_cost)}</span>
-                  </div>
-                </div>
-                <div className="border-t border-border/10 pt-2 flex items-center justify-between text-sm font-bold">
-                  <span className="text-muted-foreground">Actual Net Profit:</span>
-                  <span className={order.actual_profit > 0 ? "text-primary" : "text-rose-400"}>
-                    {formatINR(order.actual_profit)}
-                  </span>
-                </div>
-              </div>
+                );
+              })()}
 
               {/* Timeline change notes */}
               <div>

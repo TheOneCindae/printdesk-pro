@@ -73,6 +73,11 @@ export function useOrders() {
     const { userNotes, history, failures, extraFields } = parseOrderMetadata(dbRow.notes);
     
     const hasNewCols = dbRow.customer_phone !== undefined;
+    const hasSuggestedPriceCol = dbRow.suggested_price !== undefined;
+    const suggested_price = hasSuggestedPriceCol
+      ? Number(dbRow.suggested_price ?? 0)
+      : Number(extraFields.suggested_price ?? extraFields.estimated_price ?? dbRow.estimated_price ?? 0);
+    const final_price = Number(dbRow.final_price ?? extraFields.final_price ?? dbRow.final_sold_price ?? extraFields.final_sold_price ?? 0);
 
     const baseOrder: Order = {
       id: dbRow.id,
@@ -90,8 +95,10 @@ export function useOrders() {
       preview_image: hasNewCols ? dbRow.preview_image : extraFields.preview_image || "",
       
       // Financials
-      estimated_price: hasNewCols ? Number(dbRow.estimated_price) : Number(extraFields.estimated_price || dbRow.final_price || 0),
-      final_sold_price: hasNewCols ? Number(dbRow.final_sold_price) : Number(dbRow.final_price || extraFields.final_sold_price || 0),
+      suggested_price,
+      final_price,
+      estimated_price: suggested_price,
+      final_sold_price: final_price,
       estimated_filament_grams: hasNewCols ? Number(dbRow.estimated_filament_grams) : Number(dbRow.filament_grams || extraFields.estimated_filament_grams || 0),
       actual_filament_used: hasNewCols ? Number(dbRow.actual_filament_used) : Number(dbRow.filament_grams || extraFields.actual_filament_used || 0),
       print_time_hours: hasNewCols ? Number(dbRow.print_time_hours) : Number(dbRow.print_hours || extraFields.print_time_hours || 0),
@@ -114,7 +121,6 @@ export function useOrders() {
       notes: dbRow.notes,
       filament_grams: dbRow.filament_grams,
       print_hours: dbRow.print_hours,
-      final_price: dbRow.final_price,
     };
 
     return baseOrder;
@@ -306,8 +312,10 @@ export function useOrders() {
         product_description: input.product_description,
         stl_file: input.stl_file,
         preview_image: input.preview_image,
-        estimated_price: input.estimated_price || 0,
-        final_sold_price: input.final_sold_price || 0,
+        suggested_price: input.suggested_price || 0,
+        final_price: input.final_price || 0,
+        estimated_price: input.suggested_price || input.estimated_price || 0,
+        final_sold_price: input.final_price || input.final_sold_price || 0,
         estimated_filament_grams: input.estimated_filament_grams || 0,
         actual_filament_used: input.actual_filament_used || 0,
         print_time_hours: input.print_time_hours || 0,
@@ -329,7 +337,6 @@ export function useOrders() {
         notes: input.product_description,
         filament_grams: input.estimated_filament_grams || 0,
         print_hours: input.print_time_hours || 0,
-        final_price: input.final_sold_price || 0,
       };
 
       try {
@@ -379,7 +386,7 @@ export function useOrders() {
             notes: encodedNotes,
             filament_grams: input.estimated_filament_grams || 0,
             print_hours: input.print_time_hours || 0,
-            final_price: input.final_sold_price || 0,
+            final_price: input.final_price || input.final_sold_price || 0,
           };
 
           const { data, error: fallbackErr } = await supabase
@@ -433,8 +440,10 @@ export function useOrders() {
           product_description: merged.product_description,
           stl_file: merged.stl_file,
           preview_image: merged.preview_image,
-          estimated_price: merged.estimated_price,
-          final_sold_price: merged.final_sold_price,
+          suggested_price: merged.suggested_price || 0,
+          final_price: merged.final_price || 0,
+          estimated_price: merged.suggested_price || merged.estimated_price || 0,
+          final_sold_price: merged.final_price || merged.final_sold_price || 0,
           estimated_filament_grams: merged.estimated_filament_grams,
           actual_filament_used: merged.actual_filament_used,
           print_time_hours: merged.print_time_hours,
@@ -455,7 +464,6 @@ export function useOrders() {
           notes: merged.product_description,
           filament_grams: merged.estimated_filament_grams,
           print_hours: merged.print_time_hours,
-          final_price: merged.final_sold_price,
         };
 
         const { error } = await supabase.from("orders").update(orderData).eq("id", id);
@@ -504,8 +512,10 @@ export function useOrders() {
             customer_address: merged.customer_address,
             stl_file: merged.stl_file,
             preview_image: merged.preview_image,
-            estimated_price: merged.estimated_price,
-            final_sold_price: merged.final_sold_price,
+            suggested_price: merged.suggested_price,
+            final_price: merged.final_price,
+            estimated_price: merged.suggested_price || merged.estimated_price,
+            final_sold_price: merged.final_price || merged.final_sold_price,
             estimated_filament_grams: merged.estimated_filament_grams,
             actual_filament_used: merged.actual_filament_used,
             print_time_hours: merged.print_time_hours,
@@ -535,7 +545,7 @@ export function useOrders() {
             notes: encodedNotes,
             filament_grams: merged.estimated_filament_grams,
             print_hours: merged.print_time_hours,
-            final_price: merged.final_sold_price,
+            final_price: merged.final_price || merged.final_sold_price || 0,
           };
 
           const { error: fallbackErr } = await supabase
@@ -575,7 +585,7 @@ export function useOrders() {
         failure_waste_grams: newFailureWaste,
         filament_cost_per_gram: existing.filament_cost_per_gram,
         delivery_charge: existing.delivery_charge,
-        final_sold_price: existing.final_sold_price,
+        final_sold_price: existing.final_price || existing.final_sold_price || 0,
       };
 
       const pricing = calculateActualCostAndProfit(financialParams);

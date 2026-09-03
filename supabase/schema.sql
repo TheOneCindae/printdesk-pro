@@ -14,6 +14,7 @@ CREATE TABLE public.orders (
     preview_image TEXT,
     estimated_price NUMERIC DEFAULT 0 NOT NULL,
     final_sold_price NUMERIC DEFAULT 0 NOT NULL,
+    suggested_price NUMERIC DEFAULT 0 NOT NULL,
     estimated_filament_grams NUMERIC DEFAULT 0 NOT NULL,
     actual_filament_used NUMERIC DEFAULT 0 NOT NULL,
     print_time_hours NUMERIC DEFAULT 0 NOT NULL,

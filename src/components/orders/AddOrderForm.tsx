@@ -31,6 +31,10 @@ export function AddOrderForm() {
     print_time_hours: "",
     priority: "medium",
     printer_assigned: "Bambu Lab X1C",
+    manual_suggested_price: "",
+    override_suggested_price: false,
+    final_price: "",
+    final_price_edited: false,
   });
 
   const grams = parseFloat(form.estimated_filament_grams) || 0;
@@ -40,21 +44,36 @@ export function AddOrderForm() {
     rates
   );
 
-  const set = <K extends keyof typeof form>(k: K, v: string) =>
+  const suggestedPrice = form.override_suggested_price
+    ? parseFloat(form.manual_suggested_price) || 0
+    : preview.final_price;
+
+  const finalPrice = form.final_price_edited
+    ? parseFloat(form.final_price) || 0
+    : suggestedPrice;
+
+  const set = <K extends keyof typeof form>(k: K, v: any) =>
     setForm((f) => ({ ...f, [k]: v }));
+
+  const isSuggestedInvalid = form.override_suggested_price && (parseFloat(form.manual_suggested_price) < 0 || form.manual_suggested_price.trim() === "");
+  const isFinalInvalid = form.final_price_edited && (parseFloat(form.final_price) < 0 || form.final_price.trim() === "");
 
   const errors = {
     customer_name: !form.customer_name.trim() ? "Required" : "",
     product_name: !form.product_name.trim() ? "Required" : "",
     estimated_filament_grams: grams < 0 ? "Must be ≥ 0" : "",
     print_time_hours: hours < 0 ? "Must be ≥ 0" : "",
+    suggested_price: isSuggestedInvalid ? "Must be ≥ 0" : "",
+    final_price: isFinalInvalid ? "Must be ≥ 0" : "",
   };
   
   const valid =
     form.customer_name.trim() &&
     form.product_name.trim() &&
     grams >= 0 &&
-    hours >= 0;
+    hours >= 0 &&
+    !isSuggestedInvalid &&
+    !isFinalInvalid;
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -62,8 +81,8 @@ export function AddOrderForm() {
     setSubmitting(true);
     try {
       const baseProductionCost = preview.manufacturing_cost;
-      const estimatedPrice = preview.final_price;
-      const estimatedProfit = estimatedPrice - baseProductionCost;
+      const estimatedProfit = suggestedPrice - baseProductionCost;
+      const actualProfit = finalPrice - baseProductionCost;
 
       await create({
         customer_name: form.customer_name.trim(),
@@ -79,10 +98,12 @@ export function AddOrderForm() {
         // Costing
         base_production_cost: baseProductionCost,
         actual_production_cost: baseProductionCost,
-        estimated_price: estimatedPrice,
-        final_sold_price: estimatedPrice, // default to est
+        suggested_price: suggestedPrice,
+        final_price: finalPrice,
+        estimated_price: suggestedPrice,
+        final_sold_price: finalPrice,
         estimated_profit: estimatedProfit,
-        actual_profit: estimatedProfit, // initial equal to est
+        actual_profit: actualProfit, // initial equal to actual profit
         
         priority: form.priority as any,
         printer_assigned: form.printer_assigned === "Unassigned" ? undefined : form.printer_assigned,
@@ -99,6 +120,10 @@ export function AddOrderForm() {
         print_time_hours: "",
         priority: "medium",
         printer_assigned: "Bambu Lab X1C",
+        manual_suggested_price: "",
+        override_suggested_price: false,
+        final_price: "",
+        final_price_edited: false,
       });
       setOpen(false);
     } finally {
@@ -236,27 +261,153 @@ export function AddOrderForm() {
             </select>
           </Field>
 
-          <Field label="Estimated ERP Price breakdown" full>
-            <div className="pd-input bg-zinc-950 border-border/20 font-mono text-xs flex flex-wrap items-center justify-between gap-2 h-auto py-2.5 px-3">
-              <div className="flex items-center gap-2">
-                <span className="text-muted-foreground">Mfg Cost:</span>
-                <span className="text-foreground font-semibold">
-                  {formatINR(preview.manufacturing_cost)}
-                </span>
-              </div>
-              <div className="flex items-center gap-2 border-l border-border/20 pl-2">
-                <span className="text-muted-foreground">Est Profit:</span>
-                <span className="text-primary font-bold">
-                  {formatINR(preview.final_price - preview.manufacturing_cost)}
-                </span>
-              </div>
-              <div className="flex items-center gap-2 border-l border-border/20 pl-2">
-                <span className="text-muted-foreground font-bold">Total price (Est):</span>
-                <span className="text-emerald-400 font-bold text-sm">
-                  {formatINR(preview.final_price)}
-                </span>
-              </div>
+          {/* Suggested Price Field */}
+          <div>
+            <div className="flex items-center justify-between mb-1">
+              <label className="pd-label font-mono text-xs text-muted-foreground mb-0">
+                Suggested Price (INR)
+              </label>
+              <button
+                type="button"
+                onClick={() => setForm(f => ({
+                  ...f,
+                  override_suggested_price: !f.override_suggested_price,
+                  manual_suggested_price: f.manual_suggested_price || preview.final_price.toString()
+                }))}
+                className="text-[10px] font-mono text-primary flex items-center gap-1 hover:underline select-none"
+              >
+                {form.override_suggested_price ? "🔓 Override" : "🔒 Calculated (Edit)"}
+              </button>
             </div>
+            <input
+              type="number"
+              min="0"
+              className="pd-input font-mono"
+              value={form.override_suggested_price ? form.manual_suggested_price : preview.final_price}
+              onChange={(e) => set("manual_suggested_price", e.target.value)}
+              readOnly={!form.override_suggested_price}
+              placeholder="0"
+            />
+            {errors.suggested_price && (
+              <div className="text-xs text-rose-400 font-mono mt-1">⚠️ {errors.suggested_price}</div>
+            )}
+          </div>
+
+          {/* Final Selling Price Field */}
+          <div>
+            <div className="flex items-center justify-between mb-1">
+              <label className="pd-label font-mono text-xs text-muted-foreground mb-0">
+                Final Selling Price (INR)
+              </label>
+              {form.final_price_edited && (
+                <button
+                  type="button"
+                  onClick={() => setForm(f => ({ ...f, final_price_edited: false, final_price: "" }))}
+                  className="text-[10px] font-mono text-primary hover:underline select-none"
+                >
+                  Reset to Suggested
+                </button>
+              )}
+            </div>
+            <input
+              type="number"
+              min="0"
+              className="pd-input font-mono"
+              value={form.final_price_edited ? form.final_price : suggestedPrice}
+              onChange={(e) => setForm(f => ({ ...f, final_price_edited: true, final_price: e.target.value }))}
+              placeholder="0"
+              required
+            />
+            {errors.final_price && (
+              <div className="text-xs text-rose-400 font-mono mt-1">⚠️ {errors.final_price}</div>
+            )}
+          </div>
+
+          {/* Profit Loss Warning if selling at a loss */}
+          {finalPrice < preview.manufacturing_cost && (
+            <div className="md:col-span-2 bg-rose-500/10 border border-rose-500/20 text-rose-400 rounded-md p-3 font-mono text-xs flex items-center gap-2">
+              <span>⚠️</span>
+              <strong>Warning:</strong> This order is being sold at a loss.
+            </div>
+          )}
+
+          {/* Estimated Pricing breakdown ledger */}
+          <Field label="Interactive ERP Pricing ledger" full>
+            {(() => {
+              const profitEst = suggestedPrice - preview.manufacturing_cost;
+              const profitAct = finalPrice - preview.manufacturing_cost;
+              const profitDiff = profitAct - profitEst;
+              
+              // Color indicator logic based on actual profit margin
+              const marginPct = finalPrice > 0 ? (profitAct / finalPrice) * 100 : -100;
+              let borderClass = "border-border/20";
+              let bgClass = "bg-zinc-950/40";
+              let titleColor = "text-muted-foreground";
+              let statusLabel = "Neutral";
+              
+              if (profitAct < 0) {
+                borderClass = "border-rose-500/30";
+                bgClass = "bg-rose-950/10";
+                titleColor = "text-rose-400";
+                statusLabel = "LOSS";
+              } else if (marginPct < 15) {
+                borderClass = "border-yellow-500/30";
+                bgClass = "bg-yellow-950/10";
+                titleColor = "text-yellow-500";
+                statusLabel = "LOW MARGIN";
+              } else {
+                borderClass = "border-emerald-500/30";
+                bgClass = "bg-emerald-950/10";
+                titleColor = "text-emerald-400";
+                statusLabel = "PROFITABLE";
+              }
+
+              return (
+                <div className={`border rounded p-4 font-mono text-xs space-y-3 transition-colors ${borderClass} ${bgClass}`}>
+                  <div className="flex justify-between items-center text-[10px] text-muted-foreground uppercase border-b border-border/10 pb-1.5">
+                    <span>Pricing Ledger Metrics</span>
+                    <span className={`font-bold px-1.5 py-0.5 rounded border border-current bg-zinc-900 ${titleColor}`}>
+                      {statusLabel}
+                    </span>
+                  </div>
+                  
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <div>
+                      <span className="text-muted-foreground block mb-0.5">Mfg. Cost:</span>
+                      <span className="font-semibold text-foreground">{formatINR(preview.manufacturing_cost)}</span>
+                    </div>
+                    <div>
+                      <span className="text-muted-foreground block mb-0.5">Suggested Price:</span>
+                      <span className="font-semibold text-foreground">{formatINR(suggestedPrice)}</span>
+                    </div>
+                    <div>
+                      <span className="text-muted-foreground block mb-0.5">Final Selling:</span>
+                      <span className="font-semibold text-foreground">{formatINR(finalPrice)}</span>
+                    </div>
+                    <div>
+                      <span className="text-muted-foreground block mb-0.5">Profit Difference:</span>
+                      <span className={`font-semibold ${profitDiff >= 0 ? "text-emerald-400" : "text-rose-400"}`}>
+                        {profitDiff >= 0 ? "+" : ""}{formatINR(profitDiff)}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="border-t border-border/10 pt-2.5 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                      <span className="text-muted-foreground">Est. Profit (Suggested):</span>{" "}
+                      <span className="font-bold text-foreground">{formatINR(profitEst)}</span>
+                    </div>
+                    <div className="text-sm">
+                      <span className="text-muted-foreground font-semibold">Actual Net Profit:</span>{" "}
+                      <span className={`font-bold ${titleColor}`}>{formatINR(profitAct)}</span>
+                      {finalPrice > 0 && (
+                        <span className={`text-xs ml-1.5 font-normal ${titleColor}`}>({marginPct.toFixed(0)}% margin)</span>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              );
+            })()}
           </Field>
 
           <Field label="Product Specifications / Operator Notes" full>

@@ -15,6 +15,7 @@ export type Database = {
           due_date: string | null;
           filament_grams: number;
           final_price: number;
+          suggested_price: number;
           id: string;
           item_description: string;
           notes: string | null;
@@ -29,6 +30,7 @@ export type Database = {
           due_date?: string | null;
           filament_grams?: number;
           final_price?: number;
+          suggested_price?: number;
           id?: string;
           item_description: string;
           notes?: string | null;
@@ -43,6 +45,7 @@ export type Database = {
           due_date?: string | null;
           filament_grams?: number;
           final_price?: number;
+          suggested_price?: number;
           id?: string;
           item_description?: string;
           notes?: string | null;
