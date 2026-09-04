@@ -36,7 +36,10 @@ CREATE TABLE public.orders (
     notes TEXT,
     filament_grams NUMERIC DEFAULT 0 NOT NULL,
     print_hours NUMERIC DEFAULT 0 NOT NULL,
-    final_price NUMERIC DEFAULT 0 NOT NULL
+    final_price NUMERIC DEFAULT 0 NOT NULL,
+    production_cost NUMERIC DEFAULT 0 NOT NULL,
+    quoted_price NUMERIC DEFAULT 0 NOT NULL,
+    failed_prints JSONB DEFAULT '[]'::jsonb NOT NULL
 );
 
 -- Set up Row Level Security (RLS) for Orders
@@ -156,3 +159,37 @@ FOR EACH ROW EXECUTE PROCEDURE update_modified_column();
 CREATE TRIGGER update_team_invitations_modtime
 BEFORE UPDATE ON public.team_invitations
 FOR EACH ROW EXECUTE PROCEDURE update_modified_column();
+
+-- Curated 3D models and their planned social-media posts
+CREATE TABLE public.trending_models (
+    id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+    platform TEXT NOT NULL,
+    external_id TEXT NOT NULL,
+    title TEXT NOT NULL,
+    creator TEXT,
+    model_url TEXT NOT NULL UNIQUE,
+    image_url TEXT,
+    likes_count INTEGER DEFAULT 0,
+    downloads_count INTEGER DEFAULT 0,
+    posted_to_ig BOOLEAN DEFAULT false,
+    scraped_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL,
+    topic TEXT
+);
+
+CREATE INDEX idx_trending_models_posted ON public.trending_models(posted_to_ig);
+ALTER TABLE public.trending_models ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Allow public access for trending_models" ON public.trending_models FOR ALL USING (true) WITH CHECK (true);
+
+CREATE TABLE public.social_posts (
+    id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+    date DATE NOT NULL,
+    caption TEXT NOT NULL,
+    description TEXT,
+    image_url TEXT,
+    linked_models JSONB DEFAULT '[]'::jsonb,
+    status TEXT DEFAULT 'draft' NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW() NOT NULL
+);
+
+ALTER TABLE public.social_posts ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Allow public access for social_posts" ON public.social_posts FOR ALL USING (true) WITH CHECK (true);
