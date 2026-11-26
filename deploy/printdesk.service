@@ -1,0 +1,16 @@
+# PrintDesk Pro on the workstation, next to Batsy (a user service: same user, so it can read Batsy's proxy key).
+#   cp deploy/printdesk.service ~/.config/systemd/user/ && systemctl --user daemon-reload
+#   systemctl --user enable --now printdesk
+[Unit]
+Description=PrintDesk Pro (Batsy's shop front end)
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/elco/printdesk-pro
+Environment=NODE_ENV=production PORT=3000 HOST=0.0.0.0 BATSY_URL=http://127.0.0.1:8765
+ExecStart=/usr/bin/env node server.mjs
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

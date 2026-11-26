@@ -1,5 +1,5 @@
-import { DashboardPage } from "@/views/DashboardPage";
+import { OverviewPage } from "@/views/OverviewPage";
 
 export default function Page() {
-  return <DashboardPage />;
+  return <OverviewPage />;
 }
