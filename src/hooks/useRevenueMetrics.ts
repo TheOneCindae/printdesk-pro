@@ -1,5 +1,5 @@
 import { usePricingRates } from "@/hooks/usePricingRates";
-import { calculatePrice } from "@/lib/pricing";
+import { orderActualCost } from "@/lib/pricing";
 import type { Order } from "@/lib/types";
 
 interface RevenueMetrics {
@@ -16,17 +16,8 @@ export function useRevenueMetrics(orders: Order[]): RevenueMetrics {
   let totalManufacturingCost = 0;
 
   orders.forEach((order) => {
-    totalIncome += order.quoted_price;
-
-    // Calculate manufacturing cost for this order
-    const pricing = calculatePrice(
-      {
-        filament_grams: order.filament_grams,
-        print_hours: order.print_hours,
-      },
-      rates,
-    );
-    totalManufacturingCost += pricing.manufacturing_cost;
+    totalIncome += Number(order.quoted_price) || 0;
+    totalManufacturingCost += orderActualCost(order, rates);
   });
 
   const totalProfit = totalIncome - totalManufacturingCost;

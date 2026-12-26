@@ -118,8 +118,10 @@ export function OrderCard({
   };
 
   // Profit margin and how close the due date is
-  const profit = order.quoted_price - order.production_cost;
-  const marginPct = order.quoted_price > 0 ? (profit / order.quoted_price) * 100 : 0;
+  const quoted = Number(order.quoted_price) || 0;
+  const prodCost = Number(order.production_cost) || 0;
+  const profit = quoted - prodCost;
+  const marginPct = quoted > 0 ? (profit / quoted) * 100 : 0;
   const daysLeft = order.due_date ? Math.round((new Date(order.due_date).setHours(0, 0, 0, 0) - new Date().setHours(0, 0, 0, 0)) / 864e5) : null;
   const due =
     daysLeft === null ? null

@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowDown, ArrowDownToLine, ArrowUp, ArrowUpRight, Columns3, Inbox, Search } from "lucide-react";
 import type { Order } from "@/lib/types";
-import { formatINR } from "@/lib/pricing";
+import { formatINR, orderActualCost } from "@/lib/pricing";
+import { usePricingRates } from "@/hooks/usePricingRates";
 import { OrderInspection } from "@/components/orders/OrderInspection";
 
 type SortKey = "customer" | "income" | "cost" | "profit" | "margin" | "date";
@@ -17,6 +18,7 @@ function csvText(value: string) {
 }
 
 export function PastOrdersTable({ orders, loading, requested }: { orders: Order[]; loading?: boolean; requested?: Order }) {
+  const { rates } = usePricingRates();
   const [q, setQ] = useState("");
   const [page, setPage] = useState(1);
   const [compact, setCompact] = useState(false);
@@ -39,13 +41,13 @@ export function PastOrdersTable({ orders, loading, requested }: { orders: Order[
       .filter((o) => !needle || `${o.customer_name} ${o.item_description}`.toLowerCase().includes(needle))
       .map((o) => {
         const income = Number(o.quoted_price) || 0;
-        const cost = Number(o.production_cost) || 0;
+        const cost = orderActualCost(o, rates);
         const profit = income - cost;
         return { o, income, cost, profit, margin: income > 0 ? (profit / income) * 100 : 0, date: new Date(o.updated_at).getTime() };
       });
     const val = (x: (typeof r)[number]) => (sort.k === "customer" ? x.o.customer_name.toLowerCase() : x[sort.k]);
     return r.sort((a, b) => (val(a) > val(b) ? 1 : val(a) < val(b) ? -1 : 0) * sort.dir);
-  }, [orders, q, sort]);
+  }, [orders, q, sort, rates]);
 
   const pages = Math.max(1, Math.ceil(rows.length / pageSize));
   const activePage = Math.min(page, pages);

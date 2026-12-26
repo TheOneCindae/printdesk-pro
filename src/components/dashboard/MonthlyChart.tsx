@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { differenceInCalendarMonths, eachMonthOfInterval, eachQuarterOfInterval, eachWeekOfInterval, eachYearOfInterval, endOfMonth, endOfQuarter, endOfWeek, endOfYear, format, startOfMonth, startOfQuarter, startOfWeek, startOfYear } from "date-fns";
 import { usePricingRates } from "@/hooks/usePricingRates";
-import { calculatePrice, formatINR } from "@/lib/pricing";
+import { formatINR, orderActualCost } from "@/lib/pricing";
 import type { Order } from "@/lib/types";
 
 const weekOptions = { weekStartsOn: 1 as const };
@@ -35,7 +35,7 @@ export function MonthlyChart({ orders, from, period, loading, unavailable }: { o
       const row = byKey.get(format(bucket(date), "yyyy-MM-dd"));
       if (!row) continue;
       row.income += Number(order.quoted_price) || 0;
-      row.cost += calculatePrice({ filament_grams: order.filament_grams, print_hours: order.print_hours }, rates).manufacturing_cost;
+      row.cost += orderActualCost(order, rates);
       row.count += 1;
     }
     return { rows, resolution: unit === "week" ? "Weekly" : unit === "year" ? "Yearly" : unit === "quarter" ? "Quarterly" : "Monthly" };
@@ -67,7 +67,7 @@ export function MonthlyChart({ orders, from, period, loading, unavailable }: { o
               <div className="pd-chart-gridlines" aria-hidden />
               {rows.map((row) => (
                 <button key={row.key} type="button"
-                  aria-label={`${row.full}, revenue ${formatINR(row.income)}, estimated production cost ${formatINR(row.cost)}, profit ${formatINR(row.income - row.cost)}, ${row.count} orders`}
+                  aria-label={`${row.full}, revenue ${formatINR(row.income)}, production cost ${formatINR(row.cost)}, profit ${formatINR(row.income - row.cost)}, ${row.count} orders`}
                   aria-pressed={selected?.key === row.key} onFocus={() => setActive({ period, key: row.key })} onPointerEnter={(event) => { if (event.pointerType === "mouse") setActive({ period, key: row.key }); }} onClick={() => setActive({ period, key: row.key })}
                   className="pd-chart-month">
                   <span className="pd-chart-bars" aria-hidden>
@@ -82,7 +82,7 @@ export function MonthlyChart({ orders, from, period, loading, unavailable }: { o
           {selected && <div className="pd-chart-detail tabular-nums">
             <strong>{selected.full}</strong>
             <span>Revenue <b>{formatINR(selected.income)}</b></span>
-            <span>Est. cost <b>{formatINR(selected.cost)}</b></span>
+            <span>Cost <b>{formatINR(selected.cost)}</b></span>
             <span>Profit <b className={selected.income >= selected.cost ? "text-success" : "text-rose-300"}>{formatINR(selected.income - selected.cost)}</b></span>
           </div>}
         </div>}

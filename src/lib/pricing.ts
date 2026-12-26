@@ -68,3 +68,21 @@ export const DEFAULT_RATES: PricingRates = {
 export function formatINR(n: number): string {
   return "₹" + Math.round(n).toLocaleString("en-IN");
 }
+
+/**
+ * Actual production cost for financial reporting (KPIs, charts, ledgers).
+ * Uses the order's recorded `production_cost` (which includes manual overrides,
+ * outsourced vendor costs, and logged failed prints). Falls back to direct
+ * production cost (filament + machine + electricity) only when no cost is stored.
+ */
+export function orderActualCost(
+  order: { production_cost?: number | null; filament_grams?: number | null; print_hours?: number | null },
+  rates: PricingRates,
+): number {
+  const recorded = Number(order.production_cost);
+  if (Number.isFinite(recorded) && recorded > 0) return recorded;
+  const grams = Number(order.filament_grams) || 0;
+  const hours = Number(order.print_hours) || 0;
+  if (grams <= 0 && hours <= 0) return 0;
+  return calculatePrice({ filament_grams: grams, print_hours: hours }, rates).production_cost;
+}
