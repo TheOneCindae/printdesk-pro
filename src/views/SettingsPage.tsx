@@ -1,12 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Info, Keyboard, Users } from "lucide-react";
+import { Info, Users } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { api } from "@/lib/batsy";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { NAV } from "@/components/layout/nav";
 import { InstallDreamForge } from "@/components/layout/InstallDreamForge";
 
 interface StaffRow { login: string; name: string; role: "admin" | "staff" }
@@ -76,31 +75,10 @@ export function SettingsPage() {
 
   return (
     <>
-      <PageHeader title="Settings" subtitle="Your profile, workspace permissions and keyboard shortcuts." />
+      <PageHeader title="Settings" subtitle="Your profile and workspace permissions." />
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
         <div className="space-y-5">
-          <div className="pd-card p-5">
-            <div className="pd-module-heading pd-panel-inset-heading">
-              <span className="flex items-center gap-2 pd-panel-title"><Keyboard className="size-4" />Keyboard</span>
-            </div>
-            <ul className="divide-y divide-border text-sm">
-              <li className="flex items-center justify-between py-2.5">
-                <span className="text-muted-foreground">Jump to a page or ask Batsy</span>
-                <span className="flex items-center gap-1"><span className="pd-kbd">⌘</span><span className="pd-kbd">K</span><span className="text-muted-foreground text-xs px-1">or</span><span className="pd-kbd">/</span></span>
-              </li>
-              {NAV.map((n) => (
-                <li key={n.to} className="flex items-center justify-between py-2.5">
-                  <span className="flex items-center gap-2.5 text-muted-foreground"><n.icon className="size-4 text-brass" />{n.label}</span>
-                  <span className="flex gap-1"><span className="pd-kbd">G</span><span className="pd-kbd">{n.key.toUpperCase()}</span></span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <div className="space-y-5">
-          <InstallDreamForge />
           {me && (
             <section className="pd-card" aria-labelledby="profile-heading">
               <header className="pd-section-header"><h2 id="profile-heading" className="pd-section-title">Your profile</h2></header>
@@ -111,7 +89,6 @@ export function SettingsPage() {
               </dl>
             </section>
           )}
-          {isAdmin && <StaffCard />}
           <div className="pd-card p-5">
             <div className="pd-module-heading pd-panel-inset-heading">
               <span className="flex items-center gap-2 pd-panel-title"><Info className="size-4" />About</span>
@@ -122,6 +99,11 @@ export function SettingsPage() {
               and content.
             </div>
           </div>
+        </div>
+
+        <div className="space-y-5">
+          <InstallDreamForge />
+          {isAdmin && <StaffCard />}
         </div>
       </div>
     </>

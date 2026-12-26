@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Bell, ChevronRight, PanelLeftClose, PanelLeftOpen, Plus, Search } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
@@ -18,7 +18,6 @@ const preference = "df.sidebar.pinned";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
-  const router = useRouter();
   const { me } = useAuth();
   const { data, isLoading, isError } = useShop<Overview>("overview", 5000);
   const [palette, setPalette] = useState(false);
@@ -26,34 +25,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [sidebarPreview, setSidebarPreview] = useState(false);
   const sidebarTrigger = useRef<HTMLButtonElement>(null);
   const [activityOpen, setActivityOpen] = useState(false);
-  const gAt = useRef(0);
 
   useEffect(() => {
     try { setSidebarPinned(localStorage.getItem(preference) === "true"); } catch { /* storage is optional */ }
   }, []);
-
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      const key = event.key.toLowerCase();
-      if ((event.metaKey || event.ctrlKey) && key === "k") {
-        event.preventDefault();
-        setActivityOpen(false);
-        setPalette((open) => !open);
-        return;
-      }
-      const target = event.target as HTMLElement | null;
-      if (activityOpen || palette || target?.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target?.tagName ?? "") || event.metaKey || event.ctrlKey || event.altKey) return;
-      if (key === "/") { event.preventDefault(); setPalette(true); return; }
-      if (key === "g") { gAt.current = Date.now(); return; }
-      if (Date.now() - gAt.current < 1200) {
-        const hit = NAV.find((item) => item.key === key);
-        gAt.current = 0;
-        if (hit) { event.preventDefault(); router.push(hit.to); }
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [activityOpen, palette, router]);
 
   useEffect(() => { setActivityOpen(false); setPalette(false); }, [path]);
 
@@ -109,7 +84,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           )}
           <div className="pd-top-actions">
             <button onClick={() => setPalette(true)} className="pd-search-trigger" aria-label="Search records and commands" aria-haspopup="dialog">
-              <Search size={16} aria-hidden /><span>Search workspace</span><kbd className="pd-kbd">Ctrl K</kbd>
+              <Search size={16} aria-hidden /><span>Search workspace</span>
             </button>
             {path !== "/dashboard" && <PrinterChip data={data} />}
             <button onClick={() => setActivityOpen(true)} className="pd-icon-button pd-notification-button" aria-label="Workstation notifications" aria-haspopup="dialog">
