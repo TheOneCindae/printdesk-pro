@@ -72,9 +72,9 @@ export function PricingPage() {
   const parts = [
     { label: "Filament", v: b.filament_cost, c: "bg-holo" },
     { label: "Machine", v: b.machine_cost, c: "bg-brass" },
-    { label: "Electricity", v: b.electricity_cost, c: "bg-[#b8a991]" },
-    { label: "Buffers", v: b.buffer_amount, c: "bg-[#927462]" },
-    { label: "Packaging", v: b.packaging, c: "bg-[#503d33]" },
+    { label: "Electricity", v: b.electricity_cost, c: "bg-[#d8c59e]" },
+    { label: "Buffers", v: b.buffer_amount, c: "bg-[#b26d3e]" },
+    { label: "Packaging", v: b.packaging, c: "bg-[#6b3518]" },
     { label: "Profit", v: b.final_price - b.manufacturing_cost, c: "bg-primary" },
   ];
   const total = Math.max(1, b.final_price);
@@ -138,7 +138,7 @@ export function PricingPage() {
             <div className="flex gap-1.5">
               {SAMPLES.map((x) => (
                 <button key={x.label} aria-pressed={grams === x.g && hours === x.h} onClick={() => { setGrams(x.g); setHours(x.h); }}
-                  className={`flex-1 h-8 rounded-xs font-display uppercase tracking-[0.09em] text-[10px] font-semibold border transition-colors cursor-pointer ${grams === x.g && hours === x.h ? "border-primary bg-primary/12 text-primary" : "border-line bg-raised text-muted-foreground hover:text-foreground hover:border-brass"}`}>
+                  className={`flex-1 h-8 rounded-full font-display uppercase tracking-[0.09em] text-[10px] font-semibold border transition-colors cursor-pointer ${grams === x.g && hours === x.h ? "border-primary bg-primary/14 text-primary" : "border-line bg-raised text-muted-foreground hover:text-foreground hover:border-brass"}`}>
                   {x.label}
                 </button>
               ))}
@@ -155,13 +155,13 @@ export function PricingPage() {
             </div>
 
             <div>
-              <div className="flex h-2.5 rounded-xs overflow-hidden bg-raised border border-border" aria-hidden>
+              <div className="flex h-2.5 rounded-full overflow-hidden bg-raised border border-border" aria-hidden>
                 {parts.map((x) => <span key={x.label} className={`${x.c} transition-all duration-300`} style={{ width: `${(100 * Math.max(0, x.v)) / total}%` }} />)}
               </div>
               <dl className="mt-3 space-y-1.5 text-xs">
                 {parts.map((x) => (
                   <div key={x.label} className="flex items-center justify-between">
-                    <dt className="flex items-center gap-2 text-muted-foreground"><span className={`size-2 rounded-xs ${x.c}`} />{x.label}</dt>
+                    <dt className="flex items-center gap-2 text-muted-foreground"><span className={`size-2 rounded-full ${x.c}`} />{x.label}</dt>
                     <dd className="font-mono tabular-nums">{formatINR(x.v)}</dd>
                   </div>
                 ))}

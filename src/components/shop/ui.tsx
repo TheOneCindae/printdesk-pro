@@ -10,7 +10,7 @@ export function Pill({ status, className = "" }: { status: string; className?: s
   const filled = ["printing", "slicing", "estimating", "ready"].includes(status);
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium whitespace-nowrap ${STATUS_TONE[status] || "bg-muted text-muted-foreground border border-border"} ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap ${STATUS_TONE[status] || "bg-muted text-muted-foreground border border-border"} ${className}`}
     >
       <span aria-hidden className={`size-1.5 rounded-full border border-current ${filled ? "bg-current" : ""}`} />
       {STATUS_LABEL[status] || status}
@@ -78,8 +78,8 @@ export function Loading() {
 export function Bar({ pct, tone = "bg-primary" }: { pct: number | null | undefined; tone?: string }) {
   const value = Math.max(0, Math.min(100, pct ?? 0));
   return (
-    <div className="h-1.5 rounded-xs bg-raised border border-border/80 overflow-hidden" role="progressbar" aria-label="Progress" aria-valuenow={value} aria-valuemin={0} aria-valuemax={100}>
-      <div className={`h-full ${tone} transition-all duration-300`} style={{ width: `${value}%` }} />
+    <div className="h-2 rounded-full bg-raised border border-border/80 overflow-hidden" role="progressbar" aria-label="Progress" aria-valuenow={value} aria-valuemin={0} aria-valuemax={100}>
+      <div className={`h-full rounded-full ${tone} transition-all duration-300`} style={{ width: `${value}%` }} />
     </div>
   );
 }
@@ -123,7 +123,7 @@ export function BatsyGate({ children, fullScreen = false }: { children: React.Re
     : error.message;
   const panel = (
     <Panel className="max-w-xl mx-auto text-center py-11 px-6">
-      <div className="size-12 mx-auto border border-line bg-raised text-primary grid place-items-center mb-4 [clip-path:polygon(6px_0,100%_0,100%_calc(100%-6px),calc(100%-6px)_100%,0_100%,0_6px)]">
+      <div className="size-12 mx-auto rounded-2xl [corner-shape:squircle] border border-line bg-raised text-primary grid place-items-center mb-4">
         {denied ? <ShieldAlert className="size-5" strokeWidth={1.6} /> : <Cpu className="size-5" strokeWidth={1.6} />}
       </div>
       {fullScreen ? <h1 className="pd-section-title text-base">{title}</h1> : <h2 className="pd-section-title text-base">{title}</h2>}
@@ -318,15 +318,15 @@ export function PrinterCard({ printer, running, admin, next }: { printer: Printe
       {running && !active && <div className="font-mono text-xs text-muted-foreground px-5 pb-4 -mt-2">Recording the last run…</div>}
 
       {asking && (
-        <div className="absolute inset-0 bg-popover/[0.97] backdrop-blur-xs p-5 flex flex-col justify-center gap-3 pd-fade-in" role="dialog" aria-label="Stop the print">
-          <div className="font-display text-sm font-semibold uppercase tracking-[0.1em]">Stop {p?.job}?</div>
+        <div className="absolute inset-0 bg-[#0a140d]/92 backdrop-blur-md p-5 flex flex-col justify-center gap-3 pd-fade-in" role="dialog" aria-label="Stop the print">
+          <div className="font-display text-sm font-semibold tracking-tight">Stop {p?.job}?</div>
           <div className="text-xs text-muted-foreground max-w-prose leading-relaxed">Batsy books the filament and time used so far as a loss (also on the order&apos;s failed prints). The job waits for a reprint.</div>
           <div className="flex flex-wrap gap-1.5">
             {["Spaghetti / detached", "Bed adhesion", "Layer shift", "Filament ran out", "Clog / under-extrusion", "Wrong settings", "Customer changed mind"].map((r) => (
               <button
                 key={r}
                 onClick={() => setReason(r)}
-                className={`text-[11px] rounded-xs px-2.5 h-8 border transition-colors cursor-pointer ${reason === r ? "border-primary bg-primary/12 text-primary font-medium" : "border-line bg-raised text-muted-foreground hover:text-foreground hover:border-brass"}`}
+                className={`text-[11px] rounded-full px-3 h-8 border transition-colors cursor-pointer ${reason === r ? "border-primary bg-primary/14 text-primary font-medium" : "border-line bg-raised text-muted-foreground hover:text-foreground hover:border-brass"}`}
               >
                 {r}
               </button>
@@ -348,15 +348,15 @@ function Temp({ icon, label, now, target, max }: { icon: React.ReactNode; label:
   const n = Math.round(now || 0);
   const heating = target > 0 && Math.abs(n - target) > 3;
   return (
-    <div className="flex-1 rounded-sm border border-border bg-raised px-3.5 py-2.5">
+    <div className="flex-1 rounded-2xl [corner-shape:squircle] border border-border bg-raised px-3.5 py-2.5">
       <div className="flex items-center justify-between text-[11px] text-muted-foreground">
         <span className="flex items-center gap-1.5 font-display uppercase tracking-[0.12em] text-[10px] font-semibold">{icon}{label}</span>
         {target > 0 && <span className={`font-mono text-[11px] ${heating ? "text-warning" : "text-holo"}`}>→ {Math.round(target)}°</span>}
       </div>
       <div className="mt-1 text-xl font-semibold font-mono tabular-nums">{n}°</div>
-      <div className="mt-1.5 h-1 rounded-xs bg-background border border-border/60 overflow-hidden">
+      <div className="mt-1.5 h-1.5 rounded-full bg-background border border-border/60 overflow-hidden">
         <div
-          className={`h-full transition-all duration-700 ${heating ? "bg-warning" : target > 0 ? "bg-primary" : "bg-line"}`}
+          className={`h-full rounded-full transition-all duration-700 ${heating ? "bg-warning" : target > 0 ? "bg-primary" : "bg-line"}`}
           style={{ width: `${Math.min(100, (100 * n) / max)}%` }}
         />
       </div>

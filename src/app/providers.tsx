@@ -26,11 +26,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
           toastOptions={{
             style: {
               fontFamily: "var(--font-sans)",
-              borderRadius: "2px",
+              borderRadius: "16px",
               background: "var(--popover)",
               border: "1px solid var(--line)",
               color: "var(--foreground)",
-              boxShadow: "0 18px 48px rgb(4 3 2 / 0.72)",
+              boxShadow: "0 20px 52px rgb(4 11 6 / 0.72)",
             },
           }}
         />

@@ -72,7 +72,7 @@ export function QueuePage() {
       />
 
       {/* the strip: what's on the floor right now */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-px rounded-sm overflow-hidden border border-border bg-border mb-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-px rounded-2xl [corner-shape:squircle] overflow-hidden border border-border bg-border mb-4">
         <Fig label="Waiting" value={count("pending").length} sub={`${hoursOf(count("pending")).toFixed(1)} h recorded · ${count("pending").filter(o => isWebsiteOrder(o) && !o.print_hours).length} awaiting estimate`} tone="text-foreground" />
         <Fig label="On the printer" value={count("printing").length} sub="right now" tone="text-holo" />
         <Fig label="To deliver" value={count("ready_for_delivery").length} sub={overdue ? `${overdue} open past due` : "nothing past due"} tone={overdue ? "text-rose-300" : "text-success"} />
@@ -103,14 +103,14 @@ export function QueuePage() {
       </div>
 
       {/* phone: one column at a time */}
-      <div className="lg:hidden grid grid-cols-3 gap-1 p-1 rounded-sm border border-border bg-card mb-3" role="tablist" aria-label="Queue columns">
+      <div className="lg:hidden grid grid-cols-3 gap-1 p-1 rounded-full border border-border bg-card mb-3" role="tablist" aria-label="Queue columns">
         {COLS.map((c) => (
           <button
             key={c.id}
             role="tab"
             aria-selected={tab === c.id}
             onClick={() => setTab(c.id)}
-            className={`h-10 rounded-xs text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${tab === c.id ? "bg-raised text-foreground border border-line" : "text-muted-foreground"}`}
+            className={`h-10 rounded-full text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${tab === c.id ? "bg-raised text-foreground border border-line" : "text-muted-foreground"}`}
           >
             <span className={`size-1.5 rotate-45 ${c.bar}`} aria-hidden />
             {c.tab}
@@ -147,7 +147,7 @@ export function QueuePage() {
                       className={`p-2.5 min-h-56 lg:min-h-[calc(100dvh-24rem)] lg:max-h-[calc(100dvh-20rem)] lg:overflow-y-auto transition-colors ${snap.isDraggingOver ? `${c.tint} ring-1 ring-inset` : ""}`}
                     >
                       {by[c.id].length === 0 && !snap.isDraggingOver && (
-                        <div className="flex flex-col items-center justify-center h-44 rounded-sm border border-dashed border-line text-center px-4">
+                        <div className="flex flex-col items-center justify-center h-44 rounded-2xl [corner-shape:squircle] border border-dashed border-line text-center px-4">
                           <c.icon className="size-6 mb-2 text-brass/65" />
                           <p className="font-display text-xs font-semibold uppercase tracking-[0.12em]">{q ? "No match here" : c.empty}</p>
                           <p className="text-xs text-muted-foreground mt-1">{q ? "Try another word" : c.hint}</p>

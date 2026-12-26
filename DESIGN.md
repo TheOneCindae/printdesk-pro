@@ -2,52 +2,63 @@
 
 ## 1. Design direction
 
-The approved dashboard is the visual reference for every ERP module. The workspace draws on architectural material studies and the ribbed, sculptural form in the DreamForge background photograph. Petrol-blue metal, honed limestone cream and smoked walnut create a professional, tactile environment for a 3D-printing studio.
+The workspace draws on layered organic suede and sculptural topographic forms: **deep pine-moss forest green**, **warm cream parchment suede**, and **burnt saddle terracotta / cognac copper**. Instead of rigid square boxes or cold petrol-blue chrome, modules use generous **squircle geometry** (`corner-shape: squircle` with high-radius fallback), pill-shaped controls, and **multi-layered atmospheric scrims** that soften depth while preserving crisp operational contrast.
 
 The interface prioritizes production decisions, active work, deadlines and financial records. The same vocabulary applies to Dashboard, Software enquiries, Queue, New order, Slicer (including individual models), Printer, Pricing, Website catalogue, Instagram, Ask Batsy, Settings and the connection/error states.
 
 - Use the official DreamForge mark in `public/logo/company-logo.jpeg`. Preserve the symbol's proportions and high contrast.
-- Keep controls, forms and operational records readable against solid surfaces.
-- Create depth with surface changes, recessed areas, restrained dividers and occasional asymmetry.
-- Limit the cream surface to financial analysis, ledger data and high-value summaries. Use petrol for operational work and smoked walnut for the main module headings.
+- Keep controls, forms and operational records readable against solid forest surfaces or warm cream suede ledgers.
+- Create depth with translucent botanical scrims, gentle inner specular highlights, squircle silhouettes, and occasional asymmetry.
+- Limit the cream suede surface (`.df-paper`) to financial analysis, ledger data and high-value summaries. Use forest moss for operational work and burnt saddle terracotta for module headings.
 - Keep the main canvas wide and use the existing navigation dock/sidebar behavior.
-- Avoid neon, background grids, decorative corner brackets, ornamental HUD symbols and unnecessary shadows.
+- Avoid cold blue tones, sharp boxy `2px` corners, neon, background grids, decorative corner brackets, and ornamental HUD symbols.
 
 ## 2. Color and material
 
-Use semantic tokens from `src/styles.css` so new pages inherit the existing palette. Use explicit colors only for intentional chart series, brand artwork or genuine product/filament swatches.
+Use semantic tokens from `src/styles.css` so every page inherits the palette. Use explicit colors only for intentional chart series, brand artwork or genuine product/filament swatches.
 
 | Role | Token | Value |
 | --- | --- | --- |
-| Canvas | `--background` | #102029 |
-| Sidebar | `--sidebar` | #0e2029 |
-| Operational panel | `--card` | #162e39 |
-| Raised controls | `--raised` | #294653 |
-| Recessed surface | `--muted` | #203c49 |
-| Hover surface | `--accent` | #35515b |
-| Limestone cream | `--df-cream` | #d0c9bb |
-| Light limestone | `--df-cream-light` | #e6ddcb |
-| Shaded limestone | `--df-cream-shade` | #bfb5a4 |
-| Smoked walnut | `--df-walnut` | #503d33 |
-| Deep walnut | `--df-walnut-deep` | #392d27 |
-| Primary text, dark | `--foreground` | #e6ddcb |
-| Secondary text, dark | `--muted-foreground` | #d9dedb |
-| Borders | `--border` | #526b76 |
-| Interactive boundaries | `--line`, `--input` | #74878c |
-| Primary control | `--primary` | #d0c9bb |
-| Primary control ink | `--primary-foreground` | #102029 |
-| Active telemetry | `--holo` | #b9d0d1 |
-| Success | `--success` | #b1cbb8 |
-| Warning | `--warning` | #d4c2a0 |
-| Destructive | `--destructive` | #ad493c |
+| Canvas | `--background` | #0d1710 |
+| Sidebar | `--sidebar` | #101d14 |
+| Operational panel | `--card` | #16271b |
+| Raised controls | `--raised` | #223929 |
+| Recessed surface | `--muted` | #1b2f21 |
+| Hover surface | `--accent` | #2c4935 |
+| Cream suede | `--df-cream` | #e2d3b3 |
+| Light cream suede | `--df-cream-light` | #f2e7d0 |
+| Shaded cream suede | `--df-cream-shade` | #cfc09e |
+| Saddle terracotta | `--df-walnut` | #985028 |
+| Deep saddle terracotta | `--df-walnut-deep` | #6b3518 |
+| Cognac copper highlight | `--df-cognac` | #c6763f |
+| Primary text, dark | `--foreground` | #f2e7d0 |
+| Secondary text, dark | `--muted-foreground` | #c5d1c2 |
+| Borders | `--border` | #37533f |
+| Interactive boundaries | `--line`, `--input` | #506f58 |
+| Primary control | `--primary` | #e2d3b3 |
+| Primary control ink | `--primary-foreground` | #122016 |
+| Active telemetry | `--holo` | #98c7a3 |
+| Success | `--success` | #86c596 |
+| Warning | `--warning` | #e2a45c |
+| Destructive | `--destructive` | #c25542 |
 
 ### Light data surfaces
 
-Apply `.df-paper` to a self-contained financial summary or ledger. It establishes local foreground, control, border and focus tokens. Use #10252e as primary ink, #394f58 as secondary ink, #163c50 as primary action, #a79c89 as dividing line and #235c3c for positive financial values. Use #9e3029 for negative values. Chart revenue is petrol #173e51 and cost is walnut #805d48.
+Apply `.df-paper` to a self-contained financial summary or ledger. It establishes local foreground, control, border and focus tokens. Use `#142318` as primary ink, `#3c5241` as secondary ink, `#1d462a` as primary action, `#b6a481` as dividing line and `#1d5a34` for positive financial values. Use `#a13726` for negative values. Chart revenue is deep forest `#234d30` and cost is burnt terracotta `#a9582a`.
 
 Treat text contrast as a functional requirement. Target WCAG AA contrast (4.5:1 for normal text, 3:1 for large text and meaningful graphical controls). On a light panel, check all interactive children with the local light-surface tokens. Use labels and icons along with color for status.
 
-## 3. Typography
+## 3. Shape, squircles, and scrims
+
+- **Squircles:** Major modules (`.df-module`, `.pd-card`, `.df-paper`, dialogs, order cards, stat tiles) use `corner-shape: squircle` paired with generous border-radii (`1.25rem–1.55rem`, `--radius: 0.85rem`), smoothly degrading to rounded rectangles in browsers without native `corner-shape` support.
+- **Pills:** Primary/secondary action buttons, search fields, period switchers, status chips, filter toggles, and progress bars use full pill geometry (`9999px`) for tactile warmth.
+- **Scrims:**
+  - `.pd-workspace-backdrop` applies a warm forest-toned filter to the background photograph and layers radial moss/cognac and directional vignette scrims over it so dense workspace modules stay legible.
+  - `.pd-topbar` and `.pd-sidebar` use frosted forest-glass scrims (`backdrop-filter: blur(18–20px) saturate(135%)`) with soft inner edge highlights.
+  - `.pd-revenue-hero` blends a deep pine-to-cognac gradient scrim behind the primary KPI figure.
+  - Modal dialogs, command palette, record sheets, and printer stop-confirmation overlays use velvety botanical scrims (`rgba(7, 16, 9, 0.74)` + `backdrop-blur-md`).
+
+## 4. Typography
 
 | Role | Typeface | Treatment |
 | --- | --- | --- |
@@ -60,63 +71,38 @@ Treat text contrast as a functional requirement. Target WCAG AA contrast (4.5:1 
 
 Use the font loaders in `src/app/layout.tsx`. Use `font-display`, `font-sans`, and `font-mono` consistently. Titles establish hierarchy with size and weight. Use sentence case for standard headings and controls. Reserve short uppercase labels for compact navigation groups or deliberately small brand labels. Avoid tiny tracked prose. Numeric alignment and consistent units allow operators to compare values at a glance.
 
-## 4. Workspace and navigation
+## 5. Workspace and navigation
 
-The workspace uses the viewport's width and respects safe areas. Desktop gutters use `clamp(1rem, 1.45vw, 1.75rem)`, and the panel gap is approximately 0.9rem. Keep responsive grids shrinkable with `minmax(0, 1fr)`. Tables can scroll inside their region when narrow.
+The workspace uses the viewport's width and respects safe areas. Desktop gutters use `clamp(1rem, 1.45vw, 1.75rem)`, and the panel gap is approximately `0.95rem`. Keep responsive grids shrinkable with `minmax(0, 1fr)`. Tables can scroll inside their region when narrow.
 
-The shared `AppShell` and `WorkspaceSidebar` provide the collapsible desktop module navigation, recognisable icons, current-route state, search, notifications and context actions. Unpinned navigation can slide into view; pinned navigation reserves its width. The active route has a cream fill and dark ink. Hover uses a raised petrol surface and a small icon displacement. The mobile/PWA dock is scrollable, keeps its central Find action available and respects bottom safe-area insets.
+The shared `AppShell` and `WorkspaceSidebar` provide the collapsible desktop module navigation, recognisable icons, current-route state, search, notifications and context actions. Unpinned navigation can slide into view; pinned navigation reserves its width. The active route has a cream suede fill and deep forest ink. Hover uses a raised moss surface and a small icon displacement. The mobile/PWA dock is scrollable, keeps its central Find action available and respects bottom safe-area insets.
 
 Use `PageHeader` for a page title, concise operational subtitle and relevant actions. The dashboard retains its own overview heading and period selector. On smaller viewports, wrap actions and stack layouts while preserving the DOM order and keyboard access.
 
-## 5. Background and motion
+## 6. Background and motion
 
-`GlobalBackground` supplies the same landscape photograph throughout the ERP using `public/dashboard/material-study.webp`. The image retains its panoramic 1983:793 aspect ratio and uses contain sizing. It moves with an eight-second alternating pan and a modest 1.038 scale; dark gradients protect legibility. Non-dashboard pages use stronger shading behind dense work areas. No decorative grid or planetary overlays.
+`GlobalBackground` supplies the landscape photograph throughout the ERP using `public/dashboard/material-study.webp`, color-shifted into warm forest tones and veiled by multi-layered botanical & cognac scrims. It retains its panoramic 1983:793 aspect ratio and moves with an eight-second alternating pan and modest 1.038 scale. Non-dashboard pages use stronger scrim shading behind dense work areas.
 
-Motion should explain navigation, hover, selection, progress or transitions. Use 120–240ms easing for controls and sidebar transitions, and longer transitions only for genuinely changing data. Honor prefers-reduced-motion. Avoid perpetual motion on data cards or status badges.
+Motion should explain navigation, hover, selection, progress or transitions. Use 120–240ms easing for controls and sidebar transitions, and longer transitions only for genuinely changing data. Honor `prefers-reduced-motion`. Avoid perpetual motion on data cards or status badges.
 
-## 6. Components
+## 7. Components
 
 | Component | Structure | Interaction |
 | --- | --- | --- |
-| Module | `.df-module` or `.pd-card`, thin border, about 0.7rem radius | Related sections connected by dividers |
-| Module heading | `.df-module-heading`, `.pd-module-heading` or `.pd-section-header` | Walnut-to-deep-walnut fill, cream text, contextual action |
+| Module | `.df-module` or `.pd-card`, squircle radius `1.35–1.55rem`, subtle border & soft depth | Related sections connected by hairlines |
+| Module heading | `.df-module-heading`, `.pd-module-heading` or `.pd-section-header` | Saddle-terracotta gradient scrim, cream text, subtle top sheen |
 | Padded panel heading | `.pd-panel-inset-heading` with `.pd-module-heading` | Extends to panel edges, body remains padded |
-| Data panel | `.df-paper` | Cream surface, dark text, scope-local focus and hover |
-| Primary action | `.pd-btn.pd-btn-primary` or shared Button | Cream fill, dark ink, lighter hover; press moves by 1px |
-| Secondary action | `.pd-btn-outline` or `.pd-btn-ghost` | Raised petrol, visible border, raised hover |
-| Inputs | `.pd-input` and shared form controls | 40px standard height, clear label, visible invalid/focus/disabled states |
-| Status | `Pill` and status tokens | Small labelled dot, subdued semantic fill and border |
-| Empty state | `Empty` / `.pd-empty` | Human-readable title, optional guidance and meaningful icon |
-| Ledger | `.pd-ledger` and `.pd-table-scroll` | Aligned amounts, row dividers, internal scrolling and hover contrast |
-| Dialog | Shared Dialog, command palette or record inspection | Solid popover, focus management, restrained elevation |
+| Data panel | `.df-paper` | Warm cream suede surface, forest ink, scope-local focus and hover |
+| Primary action | `.pd-btn.pd-btn-primary` or shared Button | Cream suede fill, forest ink, warm cognac hover; press moves by 1px |
+| Secondary action | `.pd-btn-outline` or `.pd-btn-ghost` | Raised forest pill/squircle, visible moss border, lighter hover |
+| Inputs | `.pd-input` and shared form controls | 40px standard height, squircle radius, clear label, visible focus ring |
+| Status | `Pill` and status tokens | Full pill badge with labelled dot, subdued semantic fill and border |
+| Empty state | `Empty` / `.pd-empty` | Squircle container, human-readable title, guidance and icon |
+| Ledger | `.pd-ledger` and `.pd-table-scroll` | Aligned amounts, warm sand dividers, internal scrolling and hover contrast |
+| Dialog | Shared Dialog, command palette or record inspection | Velvety botanical backdrop scrim, squircle popover, focus management |
 
-Use a single primary action per local decision area. Destructive controls use the red semantic palette and existing confirmation behavior. Keep repeated actions near the record they operate on. Disabled controls retain readable labels and a recognizable disabled appearance. Preserve visible keyboard focus.
+## 8. Implementation and review
 
-## 7. Data and production visualization
+The authoritative style source is `src/styles.css`. Shared structure lives in `src/components/layout`, `src/components/shop/ui.tsx`, and `src/components/ui`. Use semantic Tailwind classes mapped to the CSS tokens. The dashboard components remain the layout reference. The PWA manifest (`public/manifest.webmanifest`) and `src/app/layout.tsx` viewport theme color use `#0d1710`.
 
-- Dashboard operations receive prominent space for open orders and upcoming deadlines, alongside live printer state and recent activity.
-- Keep a chart's selected period synchronized with its buckets and show the period explicitly. Highlight selection distinctly. Empty charts show an honest empty state and no implied revenue bars.
-- Gross profit margin and average profit per order display an em dash when no delivered-order denominator is available.
-- Use progress bars and the printer's dual-ring progress graphic for real measured values. Use the same labels, units and state colors for printer and slicing activity.
-- Recent activity describes customer-facing events in readable language. Display order references only where they serve identification or navigation.
-- Present actual Indian rupee amounts, grams, hours and temperatures. Preserve numerical meaning when changing presentation.
-
-## 8. Module applications
-
-- **Dashboard** — asymmetric operations and finance modules, cream trend and history surfaces, walnut section headings.
-- **Software** ? compact enquiry inbox with a cream summary, walnut section heading, search, customer contact, quoted price and structured questionnaire details in a full-page workspace with a customer and quote column.
-- **Queue** — petrol columns with walnut headings, status bands, compact and expanded order cards, responsive tabs and readable request details.
-- **New order** — connected form sections with contextual price summary, cream profit display, shared labelled controls.
-- **Slicer** — recessed upload bay, a clear job list and model detail layout, production and quote panels using the common components.
-- **Printer** — functional progress and thermal readings, queue, filament and run history, clearly separated machine actions.
-- **Pricing** — grouped rate controls, walnut module headings and a contrasting cream quote result.
-- **Website catalogue** — product imagery at native proportions, petrol product cards and a cream ledger when table view is selected.
-- **Instagram** — shared typography, planner, content panels and editing controls.
-- **Ask Batsy** — operational chat using the same material palette, readable conversation and contextual controls.
-- **Settings** — grouped profile, permission and keyboard shortcut sections using the same headings and forms.
-
-## 9. Implementation and review
-
-The authoritative style source is `src/styles.css`. Shared structure lives in `src/components/layout`, `src/components/shop/ui.tsx`, and `src/components/ui`. Use semantic Tailwind classes mapped to the CSS tokens. The dashboard components remain the layout reference. The PWA manifest uses the same canvas color.
-
-When adding a module, check it at desktop and mobile widths, with empty and populated data, long names, keyboard focus, reduced motion, selects, confirmation dialogs, loading and error states. Check that table overflow stays inside its region, text contrasts with each surface, and existing actions and routes behave as before. Changes to the visual system should preserve existing data, calculations, access permissions and workstation integration.
+Changes to the visual system must preserve existing data, calculations, access permissions, routes, and workstation integration.

@@ -136,8 +136,8 @@ export function OrderCard({
         <div ref={provided.innerRef} {...provided.draggableProps} className="mb-2 group">
           <div
             className={[
-              "rounded-sm border bg-raised transition-[border-color,box-shadow,transform] duration-150",
-              snapshot.isDragging ? "border-primary shadow-[0_18px_44px_-8px_rgb(3_2_1/0.85)]" : "border-border hover:border-line",
+              "rounded-2xl [corner-shape:squircle] border bg-raised transition-[border-color,box-shadow,transform] duration-150",
+              snapshot.isDragging ? "border-primary shadow-[0_18px_44px_-8px_rgb(4_10_6/0.85)]" : "border-border hover:border-line",
               flash ? "pd-row-flash border-primary/60" : "",
             ].join(" ")}
           >
@@ -155,13 +155,13 @@ export function OrderCard({
                 <div className="flex items-center gap-1.5 min-w-0">
                   <h3 className="font-semibold text-[13px] truncate">{order.customer_name}</h3>
                   {order.is_outsourced && (
-                    <span className="inline-flex items-center gap-1 text-[10px] text-muted-foreground bg-card border border-line px-1.5 py-px rounded-xs shrink-0" title="Outsourced">
+                    <span className="inline-flex items-center gap-1 text-[10px] text-muted-foreground bg-card border border-line px-2 py-0.5 rounded-full shrink-0" title="Outsourced">
                       <Building2 className="size-3" />
                       {order.outsourced_vendor || "Outsourced"}
                     </span>
                   )}
                   {request && (
-                    <span className="inline-flex items-center gap-1 text-[10px] text-holo bg-holo/10 border border-holo/30 px-1.5 py-px rounded-xs shrink-0" title="Quote from the website">
+                    <span className="inline-flex items-center gap-1 text-[10px] text-holo bg-holo/10 border border-holo/30 px-2 py-0.5 rounded-full shrink-0" title="Quote from the website">
                       <Globe className="size-3" />
                       Website
                     </span>
@@ -172,7 +172,7 @@ export function OrderCard({
               </button>
               <div className="flex flex-col items-end gap-1 shrink-0">
                 <button type="button" onClick={() => setPriceOpen(true)} title="Set the price" aria-label={`Set the price for ${order.customer_name}'s order (now ${priceLabel})`}
-                  className={`text-[13px] font-mono font-semibold tabular-nums text-right rounded-xs px-1 -mx-1 hover:bg-accent hover:text-primary underline-offset-4 decoration-dotted ${Number(order.quoted_price) ? "" : "underline text-warning"}`}>
+                  className={`text-[13px] font-mono font-semibold tabular-nums text-right rounded-md px-1.5 -mx-1 hover:bg-accent hover:text-primary underline-offset-4 decoration-dotted ${Number(order.quoted_price) ? "" : "underline text-warning"}`}>
                   {priceLabel}
                 </button>
                 <button type="button" className="pd-icon-button size-7" onClick={() => setIsCollapsed(!isCollapsed)} disabled={forceCollapsed}
@@ -199,22 +199,22 @@ export function OrderCard({
               {fails.length > 0 && (
                 <span className="flex items-center gap-1 text-rose-300" title={`${fails.length} failed print(s)`}><AlertTriangle className="size-3" />{fails.length}</span>
               )}
-              {due && <span className={`ml-auto px-1.5 py-0.5 rounded-xs font-display text-[10px] uppercase tracking-[0.08em] font-semibold ${due.cls}`}>{due.text}</span>}
+              {due && <span className={`ml-auto px-2 py-0.5 rounded-full font-display text-[10px] uppercase tracking-[0.08em] font-semibold ${due.cls}`}>{due.text}</span>}
             </div>
 
             {!effectiveCollapsed && (
               <div className="border-t border-border px-2.5 py-2.5 space-y-2.5 pd-fade-in">
                 <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                  <span className="px-1.5 py-0.5 rounded-xs bg-card border border-border font-display text-[10px] uppercase tracking-[0.1em] text-muted-foreground">{request ? "Website request" : order.type}</span>
+                  <span className="px-2 py-0.5 rounded-full bg-card border border-border font-display text-[10px] uppercase tracking-[0.1em] text-muted-foreground">{request ? "Website request" : order.type}</span>
                   {marginPct !== 0 && (
-                    <span className={`ml-auto font-mono font-semibold px-1.5 py-0.5 rounded-xs border ${marginPct >= 0 ? "bg-success/12 text-success border-success/30" : "bg-rose-500/15 text-rose-300 border-rose-500/35"}`}>
+                    <span className={`ml-auto font-mono font-semibold px-2 py-0.5 rounded-full border ${marginPct >= 0 ? "bg-success/12 text-success border-success/30" : "bg-rose-500/15 text-rose-300 border-rose-500/35"}`}>
                       {marginPct >= 0 ? "+" : ""}
                       {marginPct.toFixed(0)}% margin
                     </span>
                   )}
                 </div>
 
-                {request ? <WebsiteOrderDetails order={order} /> : order.notes && <p className="text-xs text-muted-foreground leading-relaxed whitespace-pre-wrap break-words rounded-xs border border-border bg-card/70 px-2.5 py-2">{order.notes}</p>}
+                {request ? <WebsiteOrderDetails order={order} /> : order.notes && <p className="text-xs text-muted-foreground leading-relaxed whitespace-pre-wrap break-words rounded-xl [corner-shape:squircle] border border-border bg-card/70 px-2.5 py-2">{order.notes}</p>}
 
                 {(order.customer_phone || order.customer_email || order.delivery_address) && (
                   <div className="text-xs text-muted-foreground space-y-1">
