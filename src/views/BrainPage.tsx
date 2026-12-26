@@ -88,7 +88,7 @@ function Chat() {
   };
 
   return (
-    <section className="pd-card flex flex-col h-[calc(100dvh-16rem)] min-h-[26rem] md:h-[calc(100dvh-14.5rem)] overflow-hidden" aria-label="Chat with Batsy">
+    <section className="pd-card df-brain-shell flex flex-col h-[calc(100dvh-16rem)] min-h-[26rem] md:h-[calc(100dvh-14.5rem)] overflow-hidden" aria-label="Chat with Batsy">
       <header className="pd-module-heading px-4 sm:px-6 min-h-13">
         <div className="flex items-center gap-2.5">
           <Brain className="size-4 text-[var(--df-cream-light)]" aria-hidden />
