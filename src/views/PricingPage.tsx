@@ -133,7 +133,7 @@ export function PricingPage() {
         </div>
 
         <aside className="pd-card overflow-hidden lg:sticky lg:top-[4.75rem]" aria-label="Try the formula">
-          <header className="pd-section-header border-t-2 border-t-primary"><h2 className="pd-section-title">Quote calculator</h2></header>
+          <header className="pd-section-header"><h2 className="pd-section-title">Quote calculator</h2></header>
           <div className="p-4 space-y-4">
             <div className="flex gap-1.5">
               {SAMPLES.map((x) => (

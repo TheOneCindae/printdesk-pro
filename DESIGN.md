@@ -48,14 +48,19 @@ Apply `.df-paper` to a self-contained financial summary or ledger. It establishe
 
 Treat text contrast as a functional requirement. Target WCAG AA contrast (4.5:1 for normal text, 3:1 for large text and meaningful graphical controls). On a light panel, check all interactive children with the local light-surface tokens. Use labels and icons along with color for status.
 
-## 3. Shape, squircles, and scrims
+## 3. Texture, squircles, concentric corners, and scrims
 
-- **Squircles:** Major modules (`.df-module`, `.pd-card`, `.df-paper`, dialogs, order cards, stat tiles) use `corner-shape: squircle` paired with generous border-radii (`1.25rem–1.55rem`, `--radius: 0.85rem`), smoothly degrading to rounded rectangles in browsers without native `corner-shape` support.
+- **Procedural Suede & Leather Grain:** Surfaces are never flat solid CSS fills. `src/styles.css` defines three zero-DOM inline SVG `feTurbulence` grain layers (`--df-grain-forest`, `--df-grain-suede`, `--df-grain-leather`) composed into reusable material surface presets (`--df-surface-forest`, `--df-surface-suede`, `--df-surface-leather`) with directional patina gradients and top-edge specular catch-lights (`inset 0 1px 0`).
+- **Squircles & Concentric Corner Discipline:**
+  - Top-level modules (`.df-module`, `.pd-card`, standalone `.df-paper`, dialogs, order cards) use `corner-shape: squircle` with generous radii (`1.35rem–1.5rem`).
+  - Full-bleed bands inside a clipped parent (`overflow: hidden`) always use `border-radius: 0` so the parent's squircle mask clips outer corners uniformly with zero 90° vs rounded corner clashes.
+  - Inset folios nested inside a padded container (such as the cream-suede `.df-workload` card inside the forest operations module) use concentric inner radii (`r_inner ≈ r_outer - margin`) with a soft contact shadow.
+- **Material Hierarchy:** Saddle terracotta leather is reserved for **primary module headers** (`.df-module-heading`, `.pd-ledger-header`, `.pd-brand`), while internal sub-sections (`Needs attention`, `Printer`, `Queued jobs`, `Recent activity`) use calm recessed forest typography and subtle hairlines so the three materials breathe rather than stripe.
 - **Pills:** Primary/secondary action buttons, search fields, period switchers, status chips, filter toggles, and progress bars use full pill geometry (`9999px`) for tactile warmth.
 - **Scrims:**
-  - `.pd-workspace-backdrop` applies a warm forest-toned filter to the background photograph and layers radial moss/cognac and directional vignette scrims over it so dense workspace modules stay legible.
-  - `.pd-topbar` and `.pd-sidebar` use frosted forest-glass scrims (`backdrop-filter: blur(18–20px) saturate(135%)`) with soft inner edge highlights.
-  - `.pd-revenue-hero` blends a deep pine-to-cognac gradient scrim behind the primary KPI figure.
+  - `.pd-workspace-backdrop` shifts the background photograph into warm forest tones and layers canvas grain plus radial moss/cognac vignette scrims over it.
+  - `.pd-topbar` and `.pd-sidebar` use frosted forest-glass scrims (`backdrop-filter: blur(18–20px) saturate(135%)`).
+  - `.pd-revenue-hero` blends deep forest suede grain with a warm cognac directional glow.
   - Modal dialogs, command palette, record sheets, and printer stop-confirmation overlays use velvety botanical scrims (`rgba(7, 16, 9, 0.74)` + `backdrop-blur-md`).
 
 ## 4. Typography
