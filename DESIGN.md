@@ -2,16 +2,15 @@
 
 ## 1. Design direction
 
-The workspace draws on layered organic suede and sculptural topographic forms: **deep pine-moss forest green**, **warm cream parchment suede**, and **burnt saddle terracotta / cognac copper**. Instead of rigid square boxes or cold petrol-blue chrome, modules use generous **squircle geometry** (`corner-shape: squircle` with high-radius fallback), pill-shaped controls, and **multi-layered atmospheric scrims** that soften depth while preserving crisp operational contrast.
+The workspace evokes an **ancient imperial observatory and celestial archive** translated into a contemporary digital product. Preserving the core palette of **deep forest green**, **warm ivory cream**, and **burnished copper**, surfaces use restrained mineral depth instead of leather or distressed parchment: **deep polished jade**, **smooth ivory alabaster**, and **finely engraved imperial copper**.
 
 The interface prioritizes production decisions, active work, deadlines and financial records. The same vocabulary applies to Dashboard, Software enquiries, Queue, New order, Slicer (including individual models), Printer, Pricing, Website catalogue, Instagram, Ask Batsy, Settings and the connection/error states.
 
 - Use the official DreamForge mark in `public/logo/company-logo.jpeg`. Preserve the symbol's proportions and high contrast.
-- Keep controls, forms and operational records readable against solid forest surfaces or warm cream suede ledgers.
-- Create depth with translucent botanical scrims, gentle inner specular highlights, squircle silhouettes, and occasional asymmetry.
-- Limit the cream suede surface (`.df-paper`) to financial analysis, ledger data and high-value summaries. Use forest moss for operational work and burnt saddle terracotta for module headings.
-- Keep the main canvas wide and use the existing navigation dock/sidebar behavior.
-- Avoid cold blue tones, sharp boxy `2px` corners, neon, background grids, decorative corner brackets, and ornamental HUD symbols.
+- Keep tables, charts, controls, and operational records exceptionally crisp against quiet, smooth mineral surfaces.
+- Place stronger astronomical cartography engravings around the interface perimeter and spacious hero/canvas zones, while keeping surfaces behind dense operational content calm and luminous.
+- Limit the smooth ivory alabaster surface (`.df-paper`) to financial analysis, ledger data and high-value summaries. Use polished jade for operational work and engraved copper for primary module headings.
+- Avoid leather textures, distressed parchment, industrial metals, medieval videogame ornamentation, excessive gold borders, and literal magical symbols.
 
 ## 2. Color and material
 
@@ -48,20 +47,19 @@ Apply `.df-paper` to a self-contained financial summary or ledger. It establishe
 
 Treat text contrast as a functional requirement. Target WCAG AA contrast (4.5:1 for normal text, 3:1 for large text and meaningful graphical controls). On a light panel, check all interactive children with the local light-surface tokens. Use labels and icons along with color for status.
 
-## 3. Texture, squircles, concentric corners, and scrims
+## 3. Mineral textures, celestial engravings, squircles, and scrims
 
-- **Procedural Suede & Leather Grain:** Surfaces are never flat solid CSS fills. `src/styles.css` defines three zero-DOM inline SVG `feTurbulence` grain layers (`--df-grain-forest`, `--df-grain-suede`, `--df-grain-leather`) composed into reusable material surface presets (`--df-surface-forest`, `--df-surface-suede`, `--df-surface-leather`) with directional patina gradients and top-edge specular catch-lights (`inset 0 1px 0`).
+- **Polished Mineral Surfaces:** Seamless 512×512 mineral textures live in `public/textures/` and are composed in `src/styles.css` with restrained directional lighting and top-edge specular catch-lights (`inset 0 1px 0`):
+  - **Deep Polished Jade** (`public/textures/polished-jade.png`, `--df-surface-forest`) — translucent-feeling dark nephrite clouds and delicate crystalline veining across `.df-module`, `.pd-card`, `.pd-sidebar`, `.pd-revenue-hero`, and the backdrop.
+  - **Smooth Ivory Alabaster** (`public/textures/ivory-alabaster.png`, `--df-surface-suede`) — whisper-quiet honed ivory stone across `.df-paper` tables, charts, KPI folios, and `.df-workload` so typography and numbers stay razor-sharp.
+  - **Engraved Imperial Copper** (`public/textures/honed-copper.png` + `--df-copper-engraving`, `--df-surface-leather`) — satin-honed copper inlaid with hairline astrolabe arcs and degree notches across primary module headers (`.df-module-heading`, `.pd-module-heading`, `.pd-ledger-header`, `.pd-brand`).
+- **Embedded Celestial Cartography:** `--df-celestial-perimeter` and `--df-celestial-folio` inlay partially cropped concentric astronomical arcs, meridian lines, and subtle degree ticks into the workspace perimeter, revenue hero, and spacious jade panels (`.df-strata-canvas`) so patterns feel carved into the stone rather than pasted on top.
 - **Squircles & Concentric Corner Discipline:**
   - Top-level modules (`.df-module`, `.pd-card`, standalone `.df-paper`, dialogs, order cards) use `corner-shape: squircle` with generous radii (`1.35rem–1.5rem`).
   - Full-bleed bands inside a clipped parent (`overflow: hidden`) always use `border-radius: 0` so the parent's squircle mask clips outer corners uniformly with zero 90° vs rounded corner clashes.
-  - Inset folios nested inside a padded container (such as the cream-suede `.df-workload` card inside the forest operations module) use concentric inner radii (`r_inner ≈ r_outer - margin`) with a soft contact shadow.
-- **Material Hierarchy:** Saddle terracotta leather is reserved for **primary module headers** (`.df-module-heading`, `.pd-ledger-header`, `.pd-brand`), while internal sub-sections (`Needs attention`, `Printer`, `Queued jobs`, `Recent activity`) use calm recessed forest typography and subtle hairlines so the three materials breathe rather than stripe.
-- **Pills:** Primary/secondary action buttons, search fields, period switchers, status chips, filter toggles, and progress bars use full pill geometry (`9999px`) for tactile warmth.
-- **Scrims:**
-  - `.pd-workspace-backdrop` shifts the background photograph into warm forest tones and layers canvas grain plus radial moss/cognac vignette scrims over it.
-  - `.pd-topbar` and `.pd-sidebar` use frosted forest-glass scrims (`backdrop-filter: blur(18–20px) saturate(135%)`).
-  - `.pd-revenue-hero` blends deep forest suede grain with a warm cognac directional glow.
-  - Modal dialogs, command palette, record sheets, and printer stop-confirmation overlays use velvety botanical scrims (`rgba(7, 16, 9, 0.74)` + `backdrop-blur-md`).
+  - Inset folios nested inside a padded container (such as the ivory alabaster `.df-workload` card inside the polished jade operations module) use concentric inner radii (`r_inner ≈ r_outer - margin`) with a soft contact shadow.
+- **Material Hierarchy:** Engraved imperial copper is reserved for **primary module headers**, while internal sub-sections (`Needs attention`, `Printer`, `Queued jobs`, `Recent activity`) use calm recessed jade typography and subtle hairlines.
+- **Pills & Scrims:** Buttons, search fields, period switchers, status chips, and progress bars use pill geometry (`9999px`); topbar, sidebar, and modal overlays use frosted jade scrims (`backdrop-filter: blur(18–20px)`).
 
 ## 4. Typography
 

@@ -3,7 +3,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* DreamForge material-led workspace: Forest Moss, Cream Suede & Saddle Terracotta. See DESIGN.md. */
+/* DreamForge material-led workspace: Imperial Observatory — Polished Jade, Ivory Alabaster & Engraved Copper. See DESIGN.md. */
 @theme {
   /* Botanical forest moss & warm parchment neutral ramps (zero cold blue) */
   --color-gray-50: #f6efe0; --color-gray-100: #f1e6ce; --color-gray-200: #e2d3b3; --color-gray-300: #cbb994; --color-gray-400: #b2b5a4; --color-gray-500: #879888; --color-gray-600: #52715a; --color-gray-700: #37533f; --color-gray-800: #233b2a; --color-gray-900: #16271b; --color-gray-950: #0d1710;
@@ -67,22 +67,25 @@
   --df-walnut: #985028;
   --df-walnut-deep: #683316;
   --df-cognac: #c6763f;
-  /* Organic topographic contour motif inspired by layered leather strata */
-  --df-strata-motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 640' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M-60 470 C 180 390, 310 210, 560 250 C 780 285, 920 430, 1260 310' stroke='%23e2d3b3' stroke-opacity='0.11' stroke-width='1.4'/%3E%3Cpath d='M-60 515 C 210 435, 345 265, 595 305 C 815 340, 965 480, 1260 365' stroke='%23c6763f' stroke-opacity='0.14' stroke-width='1.2'/%3E%3Cpath d='M-60 565 C 240 485, 390 330, 640 370 C 860 405, 1005 530, 1260 430' stroke='%23e2d3b3' stroke-opacity='0.075' stroke-width='1'/%3E%3Cpath d='M180 -40 C 330 95, 560 135, 790 75 C 970 28, 1110 -10, 1260 45' stroke='%23c6763f' stroke-opacity='0.11' stroke-width='1.2'/%3E%3Cpath d='M260 -40 C 410 75, 620 105, 845 50 C 1015 8, 1135 -20, 1260 20' stroke='%23e2d3b3' stroke-opacity='0.07' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E");
-  /* Real seamless suede & saddle-leather PNGs layered under translucent directional lighting */
+  /* Embedded celestial cartography engravings (subtle inlaid hairlines, zero stickers) */
+  --df-celestial-perimeter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 960' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none'%3E%3Ccircle cx='1380' cy='150' r='540' stroke='%23e2d3b3' stroke-opacity='0.095' stroke-width='1.1'/%3E%3Ccircle cx='1380' cy='150' r='440' stroke='%23c6763f' stroke-opacity='0.11' stroke-width='1' stroke-dasharray='3 11'/%3E%3Ccircle cx='1380' cy='150' r='330' stroke='%23e2d3b3' stroke-opacity='0.08' stroke-width='0.9'/%3E%3Ccircle cx='1380' cy='150' r='210' stroke='%23c6763f' stroke-opacity='0.09' stroke-width='0.8'/%3E%3Cellipse cx='1380' cy='150' rx='610' ry='220' transform='rotate(-22 1380 150)' stroke='%23e2d3b3' stroke-opacity='0.075' stroke-width='0.9'/%3E%3Cline x1='840' y1='150' x2='1600' y2='150' stroke='%23e2d3b3' stroke-opacity='0.06' stroke-width='0.8'/%3E%3Cline x1='1380' y1='0' x2='1380' y2='720' stroke='%23e2d3b3' stroke-opacity='0.06' stroke-width='0.8'/%3E%3Ccircle cx='140' cy='860' r='430' stroke='%23e2d3b3' stroke-opacity='0.085' stroke-width='1'/%3E%3Ccircle cx='140' cy='860' r='340' stroke='%23c6763f' stroke-opacity='0.1' stroke-width='0.9' stroke-dasharray='2 9'/%3E%3Ccircle cx='140' cy='860' r='235' stroke='%23e2d3b3' stroke-opacity='0.065' stroke-width='0.8'/%3E%3Cpath d='M-40 620 Q 520 420 1120 790' stroke='%23c6763f' stroke-opacity='0.075' stroke-width='0.9'/%3E%3C/g%3E%3C/svg%3E");
+  --df-celestial-folio: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 640' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none'%3E%3Ccircle cx='1040' cy='120' r='390' stroke='%23e2d3b3' stroke-opacity='0.11' stroke-width='1.1'/%3E%3Ccircle cx='1040' cy='120' r='315' stroke='%23c6763f' stroke-opacity='0.13' stroke-width='1' stroke-dasharray='3 10'/%3E%3Ccircle cx='1040' cy='120' r='225' stroke='%23e2d3b3' stroke-opacity='0.085' stroke-width='0.9'/%3E%3Cellipse cx='1040' cy='120' rx='460' ry='160' transform='rotate(-18 1040 120)' stroke='%23e2d3b3' stroke-opacity='0.08' stroke-width='0.9'/%3E%3Cline x1='620' y1='120' x2='1200' y2='120' stroke='%23e2d3b3' stroke-opacity='0.07' stroke-width='0.75'/%3E%3Ccircle cx='110' cy='580' r='310' stroke='%23e2d3b3' stroke-opacity='0.08' stroke-width='1'/%3E%3Ccircle cx='110' cy='580' r='235' stroke='%23c6763f' stroke-opacity='0.1' stroke-width='0.85' stroke-dasharray='2 8'/%3E%3Ccircle cx='782' cy='248' r='3.5' stroke='%23e2d3b3' stroke-opacity='0.18' stroke-width='1'/%3E%3Ccircle cx='925' cy='410' r='2.5' fill='%23c6763f' fill-opacity='0.22'/%3E%3C/g%3E%3C/svg%3E");
+  --df-copper-engraving: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 120' preserveAspectRatio='xMaxYMid slice'%3E%3Cg fill='none'%3E%3Ccircle cx='790' cy='60' r='118' stroke='%23f2e7d0' stroke-opacity='0.14' stroke-width='0.9'/%3E%3Ccircle cx='790' cy='60' r='92' stroke='%23f2e7d0' stroke-opacity='0.11' stroke-width='0.8' stroke-dasharray='2 7'/%3E%3Ccircle cx='790' cy='60' r='62' stroke='%232e1206' stroke-opacity='0.22' stroke-width='0.9'/%3E%3Cellipse cx='790' cy='60' rx='156' ry='44' transform='rotate(-12 790 60)' stroke='%23f2e7d0' stroke-opacity='0.1' stroke-width='0.8'/%3E%3Cline x1='520' y1='60' x2='900' y2='60' stroke='%23f2e7d0' stroke-opacity='0.09' stroke-width='0.7'/%3E%3Cline x1='790' y1='0' x2='790' y2='120' stroke='%23f2e7d0' stroke-opacity='0.09' stroke-width='0.7'/%3E%3Cpath d='M0 108 H900' stroke='%23f2e7d0' stroke-opacity='0.08' stroke-width='0.75' stroke-dasharray='1 14'/%3E%3C/g%3E%3C/svg%3E");
+  /* Refined mineral material presets: Polished Jade, Engraved Imperial Copper, Smooth Ivory Alabaster */
   --df-surface-forest:
-    radial-gradient(ellipse 75% 58% at 88% 100%, rgb(176 92 44 / 0.16), transparent 64%),
-    radial-gradient(ellipse 80% 55% at 12% 0%, rgb(74 122 86 / 0.14), transparent 62%),
-    linear-gradient(170deg, rgb(14 26 17 / 0.18), rgb(10 19 13 / 0.34)),
-    url('/textures/forest-suede.png');
+    radial-gradient(ellipse 72% 54% at 90% 100%, rgb(176 92 44 / 0.13), transparent 64%),
+    radial-gradient(ellipse 78% 52% at 10% 0%, rgb(82 138 96 / 0.16), transparent 62%),
+    linear-gradient(168deg, rgb(14 27 18 / 0.16), rgb(9 19 13 / 0.34)),
+    url('/textures/polished-jade.png');
   --df-surface-leather:
-    radial-gradient(ellipse 68% 110% at 12% 0%, rgb(242 162 102 / 0.22), transparent 60%),
-    radial-gradient(ellipse 62% 95% at 92% 100%, rgb(38 16 6 / 0.38), transparent 64%),
-    url('/textures/saddle-leather.png');
+    var(--df-copper-engraving),
+    radial-gradient(ellipse 64% 115% at 14% 0%, rgb(246 176 118 / 0.2), transparent 60%),
+    radial-gradient(ellipse 62% 95% at 92% 100%, rgb(38 16 6 / 0.36), transparent 64%),
+    url('/textures/honed-copper.png');
   --df-surface-suede:
-    radial-gradient(ellipse 92% 68% at 16% 0%, rgb(255 250 238 / 0.24), transparent 64%),
-    radial-gradient(ellipse 82% 62% at 88% 100%, rgb(164 138 98 / 0.16), transparent 64%),
-    url('/textures/cream-suede.png');
+    radial-gradient(ellipse 92% 68% at 16% 0%, rgb(255 252 244 / 0.28), transparent 64%),
+    radial-gradient(ellipse 82% 62% at 88% 100%, rgb(174 152 114 / 0.14), transparent 64%),
+    url('/textures/ivory-alabaster.png');
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
@@ -1671,19 +1674,19 @@
     animation: df-material-pan 8s ease-in-out infinite alternate;
     will-change: transform;
   }
-  /* Velvety multi-layered botanical & cognac scrim with real suede canvas texture */
+  /* Imperial observatory perimeter scrim: polished jade mineral + embedded celestial cartography */
   .pd-workspace-backdrop::after {
     content: "";
     position: absolute;
     inset: 0;
     background-image:
-      var(--df-strata-motif),
-      radial-gradient(ellipse 70% 50% at 86% 6%, rgb(186 100 50 / 0.22), transparent 66%),
-      radial-gradient(ellipse 58% 44% at 14% 22%, rgb(44 92 56 / 0.24), transparent 68%),
-      linear-gradient(180deg, rgb(13 23 16 / 0.5) 0%, rgb(13 23 16 / 0.72) 48%, rgb(13 23 16 / 0.88) 88%),
-      url('/textures/forest-suede.png');
+      var(--df-celestial-perimeter),
+      radial-gradient(ellipse 66% 48% at 88% 6%, rgb(186 100 50 / 0.2), transparent 65%),
+      radial-gradient(ellipse 56% 44% at 12% 24%, rgb(54 112 72 / 0.24), transparent 68%),
+      linear-gradient(180deg, rgb(12 22 15 / 0.5) 0%, rgb(12 22 15 / 0.72) 48%, rgb(11 21 14 / 0.88) 88%),
+      url('/textures/polished-jade.png');
     background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
-    background-size: cover, 100% 100%, 100% 100%, 100% 100%, 384px 384px;
+    background-size: cover, 100% 100%, 100% 100%, 100% 100%, 512px 512px;
   }
   @keyframes df-material-pan {
     from { transform: translate3d(0, 0, 0) scale(1); }
@@ -1695,19 +1698,19 @@
   }
   .pd-sidebar {
     background-image:
-      linear-gradient(180deg, rgb(12 24 16 / 0.58) 0%, rgb(16 32 21 / 0.45) 55%, rgb(12 24 16 / 0.62) 100%),
-      radial-gradient(circle at 18% 96%, rgb(166 88 44 / 0.24), transparent 56%),
-      url('/textures/forest-suede.png');
+      linear-gradient(180deg, rgb(12 24 16 / 0.52) 0%, rgb(16 32 21 / 0.38) 55%, rgb(12 24 16 / 0.58) 100%),
+      radial-gradient(circle at 18% 96%, rgb(166 88 44 / 0.2), transparent 56%),
+      url('/textures/polished-jade.png');
     background-repeat: no-repeat, no-repeat, repeat;
-    background-size: 100% 100%, 100% 100%, 384px 384px;
+    background-size: 100% 100%, 100% 100%, 512px 512px;
     border-right: 1px solid rgb(82 113 90 / 0.46);
     backdrop-filter: blur(18px);
   }
   .pd-brand {
     gap: 0.65rem;
     background-image: var(--df-surface-leather);
-    background-repeat: no-repeat, no-repeat, repeat;
-    background-size: 100% 100%, 100% 100%, 340px 340px;
+    background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+    background-size: cover, 100% 100%, 100% 100%, 460px 460px;
     border-bottom: 1px solid rgb(242 231 208 / 0.18);
     box-shadow: inset 0 -1px 0 rgb(34 15 6 / 0.45);
     color: var(--df-cream-light);
@@ -1810,10 +1813,10 @@
     background-color: var(--card);
     background-image: var(--df-surface-forest);
     background-repeat: no-repeat, no-repeat, no-repeat, repeat;
-    background-size: 100% 100%, 100% 100%, 100% 100%, 384px 384px;
+    background-size: 100% 100%, 100% 100%, 100% 100%, 512px 512px;
     border-radius: 1.35rem;
     corner-shape: squircle;
-    border: 1px solid rgb(84 118 92 / 0.5);
+    border: 1px solid rgb(84 118 92 / 0.48);
     box-shadow:
       inset 0 1px 0 rgb(242 231 208 / 0.1),
       var(--shadow-module);
@@ -1821,15 +1824,15 @@
   .pd-card:has(> .pd-panel-inset-heading) {
     overflow: hidden;
   }
-  /* Flowing topographic contour artwork for spacious forest panels (e.g. Ask Batsy) */
+  /* Embedded celestial cartography arcs for spacious polished-jade panels (e.g. Ask Batsy) */
   .df-strata-canvas {
     background-image:
-      var(--df-strata-motif),
-      radial-gradient(ellipse 64% 52% at 88% 12%, rgb(196 112 58 / 0.17), transparent 64%),
-      radial-gradient(ellipse 58% 48% at 10% 88%, rgb(226 211 179 / 0.08), transparent 62%),
-      url('/textures/forest-suede.png');
+      var(--df-celestial-folio),
+      radial-gradient(ellipse 62% 50% at 88% 12%, rgb(196 112 58 / 0.16), transparent 64%),
+      radial-gradient(ellipse 56% 46% at 10% 88%, rgb(226 211 179 / 0.07), transparent 62%),
+      url('/textures/polished-jade.png');
     background-repeat: no-repeat, no-repeat, no-repeat, repeat;
-    background-size: cover, 100% 100%, 100% 100%, 384px 384px;
+    background-size: cover, 100% 100%, 100% 100%, 512px 512px;
   }
   .pd-input,
   .pd-btn,
@@ -1850,8 +1853,8 @@
     background-color: #142519;
     background-image: var(--df-surface-forest);
     background-repeat: no-repeat, no-repeat, no-repeat, repeat;
-    background-size: 100% 100%, 100% 100%, 100% 100%, 384px 384px;
-    border: 1px solid rgb(84 118 92 / 0.48);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 512px 512px;
+    border: 1px solid rgb(84 118 92 / 0.46);
     border-radius: 1.5rem;
     corner-shape: squircle;
     overflow: hidden;
@@ -1863,8 +1866,8 @@
     display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .65rem;
     background-color: var(--df-walnut);
     background-image: var(--df-surface-leather);
-    background-repeat: no-repeat, no-repeat, repeat;
-    background-size: 100% 100%, 100% 100%, 340px 340px;
+    background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+    background-size: cover, 100% 100%, 100% 100%, 460px 460px;
     color: var(--df-cream-light);
     border-bottom: 1px solid rgb(36 16 6 / 0.48);
     box-shadow:
@@ -1936,12 +1939,12 @@
     border: 0;
     border-radius: 0;
     background-image:
-      var(--df-strata-motif),
-      radial-gradient(ellipse 62% 95% at 92% 16%, rgb(206 118 62 / 0.28), transparent 62%),
-      radial-gradient(ellipse 55% 80% at 8% 95%, rgb(68 118 80 / 0.2), transparent 65%),
-      url('/textures/forest-suede.png');
+      var(--df-celestial-folio),
+      radial-gradient(ellipse 62% 95% at 92% 16%, rgb(206 118 62 / 0.24), transparent 62%),
+      radial-gradient(ellipse 55% 80% at 8% 95%, rgb(72 128 86 / 0.22), transparent 65%),
+      url('/textures/polished-jade.png');
     background-repeat: no-repeat, no-repeat, no-repeat, repeat;
-    background-size: cover, 100% 100%, 100% 100%, 384px 384px;
+    background-size: cover, 100% 100%, 100% 100%, 512px 512px;
     box-shadow: inset 0 -1px 0 rgb(242 231 208 / 0.1);
   }
   .df-dashboard .pd-revenue-content { padding: 1.4rem 1.45rem; width: 100%; }
@@ -1963,7 +1966,7 @@
     background-color: var(--df-cream);
     background-image: var(--df-surface-suede);
     background-repeat: no-repeat, no-repeat, repeat;
-    background-size: 100% 100%, 100% 100%, 384px 384px;
+    background-size: 100% 100%, 100% 100%, 512px 512px;
     box-shadow:
       inset 0 1px 0 rgb(255 251 242 / 0.72),
       0 10px 26px -12px rgb(3 10 5 / 0.72);
@@ -2157,7 +2160,7 @@
   background-color: var(--card);
   background-image: var(--df-surface-suede);
   background-repeat: no-repeat, no-repeat, repeat;
-  background-size: 100% 100%, 100% 100%, 384px 384px;
+  background-size: 100% 100%, 100% 100%, 512px 512px;
   border-radius: 1.45rem;
   corner-shape: squircle;
   box-shadow:
@@ -2215,8 +2218,8 @@ body { font-family: var(--font-sans); }
 .df-paper .pd-ledger-header {
   background-color: var(--df-walnut);
   background-image: var(--df-surface-leather);
-  background-repeat: no-repeat, no-repeat, repeat;
-  background-size: 100% 100%, 100% 100%, 340px 340px;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+  background-size: cover, 100% 100%, 100% 100%, 460px 460px;
   color: var(--df-cream-light);
   border-bottom: 1px solid rgb(36 16 6 / 0.45);
   box-shadow: inset 0 1px 0 rgb(252 232 204 / 0.24);
@@ -2243,10 +2246,14 @@ body { font-family: var(--font-sans); }
 /* Shared module architecture */
 @layer components {
   .pd-workspace-backdrop:not([data-dashboard="true"])::after {
-    background:
-      radial-gradient(ellipse 60% 42% at 88% 8%, rgb(168 92 46 / 0.14), transparent 65%),
-      linear-gradient(180deg, rgb(13 23 16 / .46), rgb(13 23 16 / .92) 72%),
-      linear-gradient(90deg, rgb(13 23 16 / .76), rgb(13 23 16 / .24));
+    background-image:
+      var(--df-celestial-perimeter),
+      radial-gradient(ellipse 60% 42% at 88% 8%, rgb(168 92 46 / 0.16), transparent 65%),
+      linear-gradient(180deg, rgb(12 22 15 / .46), rgb(11 21 14 / .88) 74%),
+      linear-gradient(90deg, rgb(11 21 14 / .72), rgb(11 21 14 / .24)),
+      url('/textures/polished-jade.png');
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+    background-size: cover, 100% 100%, 100% 100%, 100% 100%, 512px 512px;
   }
   .pd-page-header {
     margin-bottom: var(--panel-gap);
@@ -2261,8 +2268,8 @@ body { font-family: var(--font-sans); }
     gap: .65rem;
     background-color: var(--df-walnut);
     background-image: var(--df-surface-leather);
-    background-repeat: no-repeat, no-repeat, repeat;
-    background-size: 100% 100%, 100% 100%, 340px 340px;
+    background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+    background-size: cover, 100% 100%, 100% 100%, 460px 460px;
     color: var(--df-cream-light);
     border-bottom: 1px solid rgb(36 16 6 / 0.45);
     box-shadow: inset 0 1px 0 rgb(252 232 204 / 0.24);
@@ -2275,15 +2282,15 @@ body { font-family: var(--font-sans); }
   @media (min-width: 40rem) {
     .pd-panel-inset-heading { margin: -1.25rem -1.25rem 1.25rem; padding-inline: 1.25rem; }
   }
-  /* Standalone non-nested cards clip their saddle-leather header cleanly via parent overflow/radius */
+  /* Standalone non-nested cards clip their engraved-copper header cleanly via parent overflow/radius */
   .pd-card:not(.df-paper):has(> .pd-section-header) {
     overflow: hidden;
   }
   .pd-card:not(.df-paper) > .pd-section-header {
     background-color: var(--df-walnut);
     background-image: var(--df-surface-leather);
-    background-repeat: no-repeat, no-repeat, repeat;
-    background-size: 100% 100%, 100% 100%, 340px 340px;
+    background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+    background-size: cover, 100% 100%, 100% 100%, 460px 460px;
     color: var(--df-cream-light);
     border-bottom: 1px solid rgb(36 16 6 / 0.42);
     box-shadow: inset 0 1px 0 rgb(252 232 204 / 0.22);
