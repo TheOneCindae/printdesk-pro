@@ -34,7 +34,7 @@ function StaffCard() {
   };
   return (
     <div className="pd-card p-5 space-y-4">
-      <div className="flex items-center gap-2 pb-3 border-b border-border pd-panel-title"><Users className="size-4 text-primary" />Staff access</div>
+      <div className="pd-module-heading pd-panel-inset-heading"><span className="flex items-center gap-2 pd-panel-title"><Users className="size-4" />Staff access</span></div>
       <p className="text-xs text-muted-foreground leading-relaxed">
         Add the Tailscale login (usually their email). They must also be on your tailnet. Staff can quote and make orders; only you can print or see money.
       </p>
@@ -43,7 +43,7 @@ function StaffCard() {
           <li key={r.login} className="py-2.5 flex items-center justify-between gap-3">
             <span className="min-w-0"><span className="font-medium">{r.name}</span> <span className="font-mono text-xs text-muted-foreground break-all ml-1">{r.login}</span></span>
             <span className="flex items-center gap-2.5 shrink-0">
-              <span className="font-display uppercase tracking-[0.12em] text-[10px] px-2 py-0.5 rounded-xs border border-line bg-raised text-primary font-semibold">{r.role}</span>
+              <span className="font-display uppercase tracking-[0.12em] text-[10px] px-2.5 py-0.5 rounded-full border border-line bg-raised text-primary font-semibold">{r.role}</span>
               {r.role !== "admin" && (
                 <button disabled={busy} onClick={() => send({ action: "remove", login: r.login }, `${r.name} removed`)} className="text-xs text-rose-400 hover:underline cursor-pointer">
                   Remove
@@ -81,9 +81,8 @@ export function SettingsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div className="space-y-5">
           <div className="pd-card p-5">
-            <div className="flex items-center gap-2 pb-3 mb-3 border-b border-border pd-panel-title">
-              <Keyboard className="size-4 text-primary" />
-              Keyboard
+            <div className="pd-module-heading pd-panel-inset-heading">
+              <span className="flex items-center gap-2 pd-panel-title"><Keyboard className="size-4" />Keyboard</span>
             </div>
             <ul className="divide-y divide-border text-sm">
               <li className="flex items-center justify-between py-2.5">
@@ -104,7 +103,7 @@ export function SettingsPage() {
           <InstallDreamForge />
           {me && (
             <section className="pd-card" aria-labelledby="profile-heading">
-              <header className="pd-section-header border-t-2 border-t-primary"><h2 id="profile-heading" className="pd-section-title">Your profile</h2></header>
+              <header className="pd-section-header"><h2 id="profile-heading" className="pd-section-title">Your profile</h2></header>
               <dl className="pd-inspection-fields m-4">
                 <div><dt>Name</dt><dd>{me.name || me.login}</dd></div>
                 <div><dt>Permission</dt><dd className="text-primary">{isAdmin ? "Administrator" : "Staff"}</dd></div>
@@ -114,9 +113,8 @@ export function SettingsPage() {
           )}
           {isAdmin && <StaffCard />}
           <div className="pd-card p-5">
-            <div className="flex items-center gap-2 pb-3 mb-3 border-b border-border pd-panel-title">
-              <Info className="size-4 text-primary" />
-              About
+            <div className="pd-module-heading pd-panel-inset-heading">
+              <span className="flex items-center gap-2 pd-panel-title"><Info className="size-4" />About</span>
             </div>
             <div className="text-sm text-muted-foreground leading-relaxed">
               <span className="text-foreground font-medium">DreamForge</span> — an industrial control

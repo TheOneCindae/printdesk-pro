@@ -65,11 +65,11 @@ function PrinterView() {
       />
 
       {isAdmin && m && (
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-px rounded-sm overflow-hidden border border-border bg-border">
+        <div className="df-paper grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-border overflow-hidden border border-[rgb(248_238_218/0.55)]">
           <Cell label="Queued" value={hrs(total)} sub={`${order.length} jobs back to back`} />
           <Cell label="Print cost · 30 d" value={inr(m.print_cost)} sub={`${grams(m.grams_used)} · ${hrs(m.print_hours)}`} />
           <Cell label="Lost · 30 d" value={inr(m.failure_loss)} tone={m.failure_loss ? "text-rose-300" : ""} sub={`${m.failed_runs} of ${m.runs} runs · ${grams(m.grams_wasted)}`} />
-          <Cell label="Busy · 30 d" value={`${Math.round(m.utilisation * 100)}%`} tone="text-holo" sub={data.today} />
+          <Cell label="Busy · 30 d" value={`${Math.round(m.utilisation * 100)}%`} tone="text-primary" sub={data.today} />
         </div>
       )}
 
@@ -195,7 +195,7 @@ function PrinterView() {
 
 function Cell({ label, value, sub, tone = "" }: { label: string; value: React.ReactNode; sub?: React.ReactNode; tone?: string }) {
   return (
-    <div className="bg-card px-4 py-3">
+    <div className="bg-transparent px-4 py-3.5">
       <div className="pd-eyebrow">{label}</div>
       <div className={`mt-1 text-xl font-semibold font-mono tabular-nums tracking-tight ${tone || "text-foreground"}`}>{value}</div>
       {sub && <div className="text-[11px] text-muted-foreground mt-0.5 truncate">{sub}</div>}
@@ -205,7 +205,7 @@ function Cell({ label, value, sub, tone = "" }: { label: string; value: React.Re
 
 function IconBtn({ children, ...p }: React.ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
-    <button {...p} aria-label={p.title} className="size-8 rounded-xs border border-line bg-raised text-muted-foreground hover:text-foreground hover:border-brass grid place-items-center transition-colors cursor-pointer">
+    <button {...p} aria-label={p.title} className="size-8 rounded-xl [corner-shape:squircle] border border-line bg-raised text-muted-foreground hover:text-foreground hover:border-brass grid place-items-center transition-colors cursor-pointer">
       {children}
     </button>
   );
@@ -219,9 +219,9 @@ function JobLine({ j }: { j: Job }) {
     <div className="flex gap-3 items-center">
       {j.has_preview ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={wsUrl(`/api/batsy/part/preview?id=${j.part_id}`)} alt="" className="size-11 rounded-xs object-cover bg-background border border-border shrink-0" />
+        <img src={wsUrl(`/api/batsy/part/preview?id=${j.part_id}`)} alt="" className="size-11 rounded-xl object-cover bg-background border border-border shrink-0" />
       ) : (
-        <div className="size-11 rounded-xs bg-background border border-border grid place-items-center shrink-0"><Box className="size-4 text-brass/70" /></div>
+        <div className="size-11 rounded-xl bg-background border border-border grid place-items-center shrink-0"><Box className="size-4 text-brass/70" /></div>
       )}
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2 min-w-0">

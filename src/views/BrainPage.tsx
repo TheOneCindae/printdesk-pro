@@ -89,19 +89,29 @@ function Chat() {
 
   return (
     <section className="pd-card flex flex-col h-[calc(100dvh-16rem)] min-h-[26rem] md:h-[calc(100dvh-14.5rem)] overflow-hidden" aria-label="Chat with Batsy">
-      <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-5 space-y-6" aria-live="polite">
+      <header className="pd-module-heading px-4 sm:px-6 min-h-13">
+        <div className="flex items-center gap-2.5">
+          <Brain className="size-4 text-[var(--df-cream-light)]" aria-hidden />
+          <h2 className="pd-panel-title">Batsy studio assistant</h2>
+        </div>
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-black/25 border border-[rgb(242_231_208/0.22)] px-3 py-1 text-[11px] font-medium text-[var(--df-cream-light)]">
+          <span className={`size-1.5 rounded-full ${claude ? "bg-[#f0b478]" : "bg-[#8fd09c]"}`} aria-hidden />
+          {claude ? "Claude · workstation" : "Local model"}
+        </span>
+      </header>
+      <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-5 space-y-6 df-strata-canvas" aria-live="polite">
         {msgs.length === 0 && (
           <div className="h-full flex flex-col justify-end">
             <div className="flex items-center gap-3 mb-4">
-              <span className="size-9 bg-holo/12 border border-holo/35 grid place-items-center [clip-path:polygon(5px_0,100%_0,100%_calc(100%-5px),calc(100%-5px)_100%,0_100%,0_5px)]"><Brain className="size-4 text-holo" /></span>
+              <span className="size-10 rounded-2xl [corner-shape:squircle] bg-[var(--df-cream-light)] text-[#142318] shadow-[0_6px_18px_-6px_rgb(4_12_6/0.55)] grid place-items-center"><Brain className="size-4.5" /></span>
               <div>
-                <div className="font-display text-xs font-semibold uppercase tracking-[0.12em]">What do you want to know?</div>
+                <div className="font-display text-sm font-semibold text-foreground tracking-tight">What do you want to know?</div>
                 <div className="text-xs text-muted-foreground mt-0.5">Batsy answers from the live queue, orders and costs.</div>
               </div>
             </div>
-            <div className="grid sm:grid-cols-2 gap-2">
+            <div className="grid sm:grid-cols-2 gap-2.5">
               {(isAdmin ? IDEAS_ADMIN : IDEAS_STAFF).map((i) => (
-                <button key={i} onClick={() => ask(i)} className="text-left text-[13px] rounded-sm border border-border bg-raised px-3.5 py-2.5 text-muted-foreground hover:text-foreground hover:border-brass hover:-translate-y-px transition-[color,border-color,transform] cursor-pointer">
+                <button key={i} onClick={() => ask(i)} className="df-paper !rounded-2xl text-left text-[13px] font-medium border border-[rgb(248_238_218/0.55)] px-4 py-3 text-[#142318] hover:brightness-[1.03] hover:-translate-y-px transition-[filter,transform] cursor-pointer">
                   {i}
                 </button>
               ))}
@@ -111,14 +121,14 @@ function Chat() {
         {msgs.map((m, mi) => (
           <div key={mi} className={m.role === "you" ? "flex justify-end" : "flex gap-3"}>
             {m.role === "you" ? (
-              <div className="max-w-[80%] rounded-sm bg-raised border border-line px-3.5 py-2.5 text-sm whitespace-pre-wrap">{m.text}</div>
+              <div className="df-paper !rounded-2xl max-w-[80%] border border-[rgb(248_238_218/0.55)] px-4 py-2.5 text-sm text-[#142318] whitespace-pre-wrap">{m.text}</div>
             ) : (
               <>
-                <span className={`size-7 shrink-0 grid place-items-center border [clip-path:polygon(4px_0,100%_0,100%_calc(100%-4px),calc(100%-4px)_100%,0_100%,0_4px)] ${m.by === "error" ? "bg-rose-500/12 border-rose-500/35" : "bg-holo/10 border-holo/35"}`}>
-                  <Brain className={`size-3.5 ${m.by === "error" ? "text-rose-300" : "text-holo"}`} />
+                <span className={`size-8 shrink-0 rounded-xl [corner-shape:squircle] grid place-items-center border ${m.by === "error" ? "bg-rose-500/12 border-rose-500/35" : "bg-[var(--df-walnut)]/85 border-[rgb(242_231_208/0.25)]"}`}>
+                  <Brain className={`size-3.5 ${m.by === "error" ? "text-rose-300" : "text-[var(--df-cream-light)]"}`} />
                 </span>
                 <div className="min-w-0 max-w-[min(48rem,90%)]">
-                  <div className="font-display text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground mb-1">
+                  <div className="font-display text-[11px] font-semibold tracking-wide text-brass mb-1">
                     {m.by === "claude" ? "Claude · workstation" : m.by === "error" ? "Couldn't answer" : "Batsy · local"}
                   </div>
                   <div className={`text-sm whitespace-pre-wrap leading-relaxed ${m.by === "error" ? "text-rose-300" : "text-foreground/95"}`}>{m.text}</div>
@@ -128,8 +138,8 @@ function Chat() {
                         const done = m.applied?.includes(ai);
                         return (
                           <button key={ai} disabled={done} onClick={() => apply(mi, ai, a)}
-                                  className={`w-full text-left text-xs rounded-sm border px-3 h-9 flex items-center gap-2.5 transition-colors cursor-pointer ${done ? "border-border bg-muted text-muted-foreground" : "border-line bg-raised hover:border-primary/70"}`}>
-                            {done ? <Check className="size-3.5 text-success" /> : <span className="font-display text-[10px] uppercase tracking-[0.1em] font-semibold text-primary-foreground bg-primary rounded-xs px-2 py-0.5">Apply</span>}
+                                  className={`w-full text-left text-xs rounded-xl [corner-shape:squircle] border px-3 h-9 flex items-center gap-2.5 transition-colors cursor-pointer ${done ? "border-border bg-muted text-muted-foreground" : "border-line bg-raised hover:border-primary/70"}`}>
+                            {done ? <Check className="size-3.5 text-success" /> : <span className="font-display text-[10px] uppercase tracking-[0.1em] font-semibold text-primary-foreground bg-primary rounded-full px-2.5 py-0.5">Apply</span>}
                             <span className="truncate font-mono">{describe(a)}</span>
                           </button>
                         );
@@ -143,15 +153,15 @@ function Chat() {
         ))}
         {busy && (
           <div className="flex gap-3 items-center font-mono text-xs text-holo">
-            <span className="size-7 rounded-xs bg-raised border border-holo/35 grid place-items-center"><Spinner className="!h-3.5 !w-3.5" /></span>
+            <span className="size-7 rounded-xl bg-raised border border-holo/35 grid place-items-center"><Spinner className="!h-3.5 !w-3.5" /></span>
             {claude ? "Claude is working on it. This can take a minute." : "Thinking…"}
           </div>
         )}
         <div ref={end} />
       </div>
 
-      <form onSubmit={(e) => { e.preventDefault(); ask(text); }} className="border-t border-border p-3 sm:p-4 bg-sidebar/60">
-        <div className="flex items-end gap-2 rounded-sm border border-line bg-raised p-1.5 focus-within:border-ring focus-within:shadow-[var(--focus-shadow)] transition-[border-color,box-shadow]">
+      <form onSubmit={(e) => { e.preventDefault(); ask(text); }} className="border-t border-border p-3 sm:p-4 bg-[#101e14]/85 backdrop-blur-md">
+        <div className="flex items-end gap-2 rounded-2xl [corner-shape:squircle] border border-[rgb(226_211_179/0.3)] bg-[#192d1f]/90 p-1.5 focus-within:border-ring focus-within:shadow-[var(--focus-shadow)] transition-[border-color,box-shadow]">
           <label htmlFor="ask-batsy" className="sr-only">Ask Batsy</label>
           <textarea
             id="ask-batsy"

@@ -72,11 +72,11 @@ export function QueuePage() {
       />
 
       {/* the strip: what's on the floor right now */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-px rounded-2xl [corner-shape:squircle] overflow-hidden border border-border bg-border mb-4">
+      <div className="df-paper grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-border overflow-hidden border border-[rgb(248_238_218/0.55)] mb-4">
         <Fig label="Waiting" value={count("pending").length} sub={`${hoursOf(count("pending")).toFixed(1)} h recorded · ${count("pending").filter(o => isWebsiteOrder(o) && !o.print_hours).length} awaiting estimate`} tone="text-foreground" />
-        <Fig label="On the printer" value={count("printing").length} sub="right now" tone="text-holo" />
+        <Fig label="On the printer" value={count("printing").length} sub="right now" tone="text-primary" />
         <Fig label="To deliver" value={count("ready_for_delivery").length} sub={overdue ? `${overdue} open past due` : "nothing past due"} tone={overdue ? "text-rose-300" : "text-success"} />
-        <Fig label="Open value" value={formatINR(open.reduce((t, o) => t + (Number(o.quoted_price) || 0), 0))} sub={`${open.filter(o => isWebsiteOrder(o) && !o.quoted_price).length} website requests awaiting price`} tone="text-primary" />
+        <Fig label="Open value" value={formatINR(open.reduce((t, o) => t + (Number(o.quoted_price) || 0), 0))} sub={`${open.filter(o => isWebsiteOrder(o) && !o.quoted_price).length} website requests awaiting price`} tone="text-foreground" />
       </div>
       <div className="flex flex-wrap gap-2 mb-4" role="group" aria-label="Order source">
         {([["all", "All orders"], ["website", "Website requests"], ["manual", "Other orders"]] as const).map(([value, label]) => (
@@ -179,7 +179,7 @@ export function QueuePage() {
 
 function Fig({ label, value, sub, tone = "text-foreground" }: { label: string; value: React.ReactNode; sub: string; tone?: string }) {
   return (
-    <div className="bg-card px-4 py-3">
+    <div className="bg-transparent px-4 py-3.5">
       <div className="pd-eyebrow">{label}</div>
       <div className={`mt-1 text-xl font-semibold font-mono tabular-nums tracking-tight ${tone}`}>{value}</div>
       <div className="text-[11px] text-muted-foreground mt-0.5">{sub}</div>

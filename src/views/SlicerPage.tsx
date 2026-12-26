@@ -54,10 +54,10 @@ function SlicerList() {
     <div className="space-y-4">
       {open && (
         <form onSubmit={submit} className="pd-card overflow-hidden pd-pop-in">
-          <div className="flex items-center gap-2.5 px-4 sm:px-5 h-12 border-b border-border bg-sidebar/50">
+          <div className="pd-module-heading px-4 sm:px-5 min-h-12">
             <h2 className="pd-panel-title">New quote</h2>
-            <span className="hidden sm:inline text-xs text-muted-foreground">You add the model files on the next screen.</span>
-            <button type="button" onClick={() => setOpen(false)} className="ml-auto size-8 grid place-items-center rounded-xs text-muted-foreground hover:text-foreground hover:bg-raised" aria-label="Close"><X className="size-4" /></button>
+            <span className="hidden sm:inline text-xs text-[var(--df-cream)]/85">You add the model files on the next screen.</span>
+            <button type="button" onClick={() => setOpen(false)} className="ml-auto size-8 grid place-items-center rounded-full text-[var(--df-cream-light)]/80 hover:text-[var(--df-cream-light)] hover:bg-black/20" aria-label="Close"><X className="size-4" /></button>
           </div>
           <div className="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-3 gap-4">
             <L id="q-name" label="Customer"><input id="q-name" className="pd-input" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} placeholder="Name" autoFocus /></L>
@@ -78,10 +78,10 @@ function SlicerList() {
       )}
 
       <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
-        <div className="flex gap-0.5 p-1 rounded-sm border border-border bg-card overflow-x-auto" role="tablist" aria-label="Filter by status">
+        <div className="flex gap-1 p-1 rounded-full border border-border bg-card overflow-x-auto" role="tablist" aria-label="Filter by status">
           {TABS.map((t) => (
             <button key={t.key} role="tab" aria-selected={tab === t.key} onClick={() => setTab(t.key)}
-              className={`h-8 px-3 rounded-xs font-display uppercase tracking-[0.1em] text-[11px] font-semibold whitespace-nowrap transition-colors cursor-pointer ${tab === t.key ? "bg-raised text-primary shadow-[inset_0_-2px_0_var(--color-primary)]" : "text-muted-foreground hover:text-foreground"}`}>{t.label}</button>
+              className={`h-8 px-3.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${tab === t.key ? "bg-[var(--df-cream-light)] text-[#142318]" : "text-muted-foreground hover:text-foreground"}`}>{t.label}</button>
           ))}
         </div>
         <label className="relative sm:ml-auto sm:w-72">
@@ -96,7 +96,7 @@ function SlicerList() {
         <Empty icon={<Cpu className="size-7" />} title={find ? "No quote matches" : "Nothing here yet"} sub={find ? "Try a code, a name or a phone number." : "Start a quote, or press Slice on an order in the queue."} />
       ) : (
         <div className="pd-card overflow-hidden">
-          <div className="hidden md:grid grid-cols-[7rem_minmax(0,1fr)_8.5rem_8rem_6rem_7rem] gap-4 px-4 h-10 items-center border-b border-line bg-sidebar pd-eyebrow">
+          <div className="hidden md:grid grid-cols-[7rem_minmax(0,1fr)_8.5rem_8rem_6rem_7rem] gap-4 px-4 h-11 items-center pd-module-heading text-[11px] font-semibold tracking-wide text-[var(--df-cream-light)]">
             <span>Code</span><span>Job</span><span>Status</span><span>Parts</span><span>Updated</span><span className="text-right">Price</span>
           </div>
           <ul className="divide-y divide-border">
@@ -117,7 +117,7 @@ function SlicerList() {
                     <span className="hidden md:block text-xs text-muted-foreground font-mono tabular-nums">
                       {o.parts.length} part{o.parts.length === 1 ? "" : "s"}
                       {all > 0 && (
-                        <span className="mt-1 block h-1.5 w-20 rounded-xs bg-raised border border-border/70 overflow-hidden"><span className="block h-full bg-holo" style={{ width: `${(100 * done) / all}%` }} /></span>
+                        <span className="mt-1 block h-1.5 w-20 rounded-full bg-raised border border-border/70 overflow-hidden"><span className="block h-full rounded-full bg-holo" style={{ width: `${(100 * done) / all}%` }} /></span>
                       )}
                     </span>
                     <span className="hidden md:block font-mono text-[11px] text-muted-foreground">{ago(o.updated)}</span>

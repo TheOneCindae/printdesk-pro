@@ -67,26 +67,22 @@
   --df-walnut: #985028;
   --df-walnut-deep: #683316;
   --df-cognac: #c6763f;
-  /* Procedural tactile suede & saddle-leather micro-grain layers (zero DOM overhead) */
-  --df-grain-forest: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.075'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-  --df-grain-suede: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.55 0 0 0 0.25 0 0.45 0 0 0.18 0 0 0.3 0 0.08 0 0 0 0.085 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
-  --df-grain-leather: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.74' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23l)'/%3E%3C/svg%3E");
-  /* Layered material surface presets */
+  /* Organic topographic contour motif inspired by layered leather strata */
+  --df-strata-motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 640' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M-60 470 C 180 390, 310 210, 560 250 C 780 285, 920 430, 1260 310' stroke='%23e2d3b3' stroke-opacity='0.11' stroke-width='1.4'/%3E%3Cpath d='M-60 515 C 210 435, 345 265, 595 305 C 815 340, 965 480, 1260 365' stroke='%23c6763f' stroke-opacity='0.14' stroke-width='1.2'/%3E%3Cpath d='M-60 565 C 240 485, 390 330, 640 370 C 860 405, 1005 530, 1260 430' stroke='%23e2d3b3' stroke-opacity='0.075' stroke-width='1'/%3E%3Cpath d='M180 -40 C 330 95, 560 135, 790 75 C 970 28, 1110 -10, 1260 45' stroke='%23c6763f' stroke-opacity='0.11' stroke-width='1.2'/%3E%3Cpath d='M260 -40 C 410 75, 620 105, 845 50 C 1015 8, 1135 -20, 1260 20' stroke='%23e2d3b3' stroke-opacity='0.07' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E");
+  /* Real seamless suede & saddle-leather PNGs layered under translucent directional lighting */
   --df-surface-forest:
-    var(--df-grain-forest),
-    radial-gradient(ellipse 85% 65% at 12% 0%, rgb(66 112 78 / 0.18), transparent 62%),
-    radial-gradient(ellipse 75% 55% at 92% 100%, rgb(166 90 46 / 0.1), transparent 60%),
-    linear-gradient(168deg, #1b3122 0%, #142519 52%, #111f15 100%);
+    radial-gradient(ellipse 75% 58% at 88% 100%, rgb(176 92 44 / 0.16), transparent 64%),
+    radial-gradient(ellipse 80% 55% at 12% 0%, rgb(74 122 86 / 0.14), transparent 62%),
+    linear-gradient(170deg, rgb(14 26 17 / 0.18), rgb(10 19 13 / 0.34)),
+    url('/textures/forest-suede.png');
   --df-surface-leather:
-    var(--df-grain-leather),
-    radial-gradient(ellipse 72% 110% at 14% 0%, rgb(224 142 84 / 0.26), transparent 62%),
-    radial-gradient(ellipse 65% 95% at 92% 100%, rgb(46 20 8 / 0.44), transparent 65%),
-    linear-gradient(125deg, #a6572b 0%, #87431e 56%, #683215 100%);
+    radial-gradient(ellipse 68% 110% at 12% 0%, rgb(242 162 102 / 0.22), transparent 60%),
+    radial-gradient(ellipse 62% 95% at 92% 100%, rgb(38 16 6 / 0.38), transparent 64%),
+    url('/textures/saddle-leather.png');
   --df-surface-suede:
-    var(--df-grain-suede),
-    radial-gradient(ellipse 95% 70% at 18% 0%, rgb(255 250 238 / 0.48), transparent 65%),
-    radial-gradient(ellipse 85% 65% at 88% 100%, rgb(186 164 126 / 0.32), transparent 65%),
-    linear-gradient(165deg, #f0e4ca 0%, #e4d5b6 54%, #dac8a5 100%);
+    radial-gradient(ellipse 92% 68% at 16% 0%, rgb(255 250 238 / 0.24), transparent 64%),
+    radial-gradient(ellipse 82% 62% at 88% 100%, rgb(164 138 98 / 0.16), transparent 64%),
+    url('/textures/cream-suede.png');
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
@@ -1675,17 +1671,19 @@
     animation: df-material-pan 8s ease-in-out infinite alternate;
     will-change: transform;
   }
-  /* Velvety multi-layered botanical & cognac scrim with tactile suede grain */
+  /* Velvety multi-layered botanical & cognac scrim with real suede canvas texture */
   .pd-workspace-backdrop::after {
     content: "";
     position: absolute;
     inset: 0;
     background-image:
-      var(--df-grain-forest),
-      radial-gradient(ellipse 70% 50% at 86% 6%, rgb(176 94 48 / 0.2), transparent 66%),
-      radial-gradient(ellipse 58% 44% at 14% 22%, rgb(42 88 54 / 0.28), transparent 68%),
-      linear-gradient(180deg, rgb(13 23 16 / 0.54) 0%, rgb(13 23 16 / 0.78) 44%, #0d1710 86%);
-    background-size: 200px 200px, 100% 100%, 100% 100%, 100% 100%;
+      var(--df-strata-motif),
+      radial-gradient(ellipse 70% 50% at 86% 6%, rgb(186 100 50 / 0.22), transparent 66%),
+      radial-gradient(ellipse 58% 44% at 14% 22%, rgb(44 92 56 / 0.24), transparent 68%),
+      linear-gradient(180deg, rgb(13 23 16 / 0.5) 0%, rgb(13 23 16 / 0.72) 48%, rgb(13 23 16 / 0.88) 88%),
+      url('/textures/forest-suede.png');
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+    background-size: cover, 100% 100%, 100% 100%, 100% 100%, 384px 384px;
   }
   @keyframes df-material-pan {
     from { transform: translate3d(0, 0, 0) scale(1); }
@@ -1697,17 +1695,19 @@
   }
   .pd-sidebar {
     background-image:
-      var(--df-grain-forest),
-      linear-gradient(180deg, rgb(15 29 19 / 0.96) 0%, rgb(21 40 27 / 0.94) 55%, rgb(16 30 20 / 0.94) 100%),
-      radial-gradient(circle at 18% 96%, rgb(152 80 40 / 0.22), transparent 55%);
-    background-size: 200px 200px, 100% 100%, 100% 100%;
-    border-right: 1px solid rgb(82 113 90 / 0.42);
+      linear-gradient(180deg, rgb(12 24 16 / 0.58) 0%, rgb(16 32 21 / 0.45) 55%, rgb(12 24 16 / 0.62) 100%),
+      radial-gradient(circle at 18% 96%, rgb(166 88 44 / 0.24), transparent 56%),
+      url('/textures/forest-suede.png');
+    background-repeat: no-repeat, no-repeat, repeat;
+    background-size: 100% 100%, 100% 100%, 384px 384px;
+    border-right: 1px solid rgb(82 113 90 / 0.46);
     backdrop-filter: blur(18px);
   }
   .pd-brand {
     gap: 0.65rem;
     background-image: var(--df-surface-leather);
-    background-size: 180px 180px, 100% 100%, 100% 100%, 100% 100%;
+    background-repeat: no-repeat, no-repeat, repeat;
+    background-size: 100% 100%, 100% 100%, 340px 340px;
     border-bottom: 1px solid rgb(242 231 208 / 0.18);
     box-shadow: inset 0 -1px 0 rgb(34 15 6 / 0.45);
     color: var(--df-cream-light);
@@ -1807,17 +1807,29 @@
   .pd-topbar .pd-top-create:focus-visible { outline-color: #122116; }
 
   .pd-card {
+    background-color: var(--card);
     background-image: var(--df-surface-forest);
-    background-size: 200px 200px, 100% 100%, 100% 100%, 100% 100%;
+    background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+    background-size: 100% 100%, 100% 100%, 100% 100%, 384px 384px;
     border-radius: 1.35rem;
     corner-shape: squircle;
-    border: 1px solid rgb(80 112 88 / 0.48);
+    border: 1px solid rgb(84 118 92 / 0.5);
     box-shadow:
-      inset 0 1px 0 rgb(242 231 208 / 0.08),
+      inset 0 1px 0 rgb(242 231 208 / 0.1),
       var(--shadow-module);
   }
   .pd-card:has(> .pd-panel-inset-heading) {
     overflow: hidden;
+  }
+  /* Flowing topographic contour artwork for spacious forest panels (e.g. Ask Batsy) */
+  .df-strata-canvas {
+    background-image:
+      var(--df-strata-motif),
+      radial-gradient(ellipse 64% 52% at 88% 12%, rgb(196 112 58 / 0.17), transparent 64%),
+      radial-gradient(ellipse 58% 48% at 10% 88%, rgb(226 211 179 / 0.08), transparent 62%),
+      url('/textures/forest-suede.png');
+    background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+    background-size: cover, 100% 100%, 100% 100%, 384px 384px;
   }
   .pd-input,
   .pd-btn,
@@ -1835,24 +1847,28 @@
   .df-finance-column { display: grid; gap: 1.1rem; min-width: 0; align-content: start; }
   .df-module {
     min-width: 0;
+    background-color: #142519;
     background-image: var(--df-surface-forest);
-    background-size: 200px 200px, 100% 100%, 100% 100%, 100% 100%;
-    border: 1px solid rgb(82 116 90 / 0.46);
+    background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+    background-size: 100% 100%, 100% 100%, 100% 100%, 384px 384px;
+    border: 1px solid rgb(84 118 92 / 0.48);
     border-radius: 1.5rem;
     corner-shape: squircle;
     overflow: hidden;
     box-shadow:
-      inset 0 1px 0 rgb(242 231 208 / 0.1),
+      inset 0 1px 0 rgb(242 231 208 / 0.12),
       0 22px 48px -22px rgb(3 10 5 / 0.78);
   }
   .df-module-heading {
     display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .65rem;
+    background-color: var(--df-walnut);
     background-image: var(--df-surface-leather);
-    background-size: 180px 180px, 100% 100%, 100% 100%, 100% 100%;
+    background-repeat: no-repeat, no-repeat, repeat;
+    background-size: 100% 100%, 100% 100%, 340px 340px;
     color: var(--df-cream-light);
     border-bottom: 1px solid rgb(36 16 6 / 0.48);
     box-shadow:
-      inset 0 1px 0 rgb(252 232 204 / 0.22),
+      inset 0 1px 0 rgb(252 232 204 / 0.24),
       0 6px 18px -8px rgb(6 14 8 / 0.55);
     padding: .95rem 1.3rem;
     min-height: 4.45rem;
@@ -1920,12 +1936,13 @@
     border: 0;
     border-radius: 0;
     background-image:
-      var(--df-grain-forest),
-      radial-gradient(ellipse 62% 95% at 92% 16%, rgb(198 118 63 / 0.22), transparent 62%),
-      radial-gradient(ellipse 55% 80% at 8% 95%, rgb(58 106 70 / 0.22), transparent 65%),
-      linear-gradient(142deg, #192f20 0%, #14261a 55%, #1c3323 100%);
-    background-size: 200px 200px, 100% 100%, 100% 100%, 100% 100%;
-    box-shadow: inset 0 -1px 0 rgb(242 231 208 / 0.08);
+      var(--df-strata-motif),
+      radial-gradient(ellipse 62% 95% at 92% 16%, rgb(206 118 62 / 0.28), transparent 62%),
+      radial-gradient(ellipse 55% 80% at 8% 95%, rgb(68 118 80 / 0.2), transparent 65%),
+      url('/textures/forest-suede.png');
+    background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+    background-size: cover, 100% 100%, 100% 100%, 384px 384px;
+    box-shadow: inset 0 -1px 0 rgb(242 231 208 / 0.1);
   }
   .df-dashboard .pd-revenue-content { padding: 1.4rem 1.45rem; width: 100%; }
   .df-dashboard .pd-revenue-label { font: 550 .9rem/1.4 var(--font-sans); text-transform: none; letter-spacing: 0.015em; color: var(--df-cream); }
@@ -1942,9 +1959,11 @@
     color: #142318;
     border-radius: 1.1rem;
     corner-shape: squircle;
-    border: 1px solid rgb(248 238 218 / 0.55);
+    border: 1px solid rgb(248 238 218 / 0.58);
+    background-color: var(--df-cream);
     background-image: var(--df-surface-suede);
-    background-size: 220px 220px, 100% 100%, 100% 100%, 100% 100%;
+    background-repeat: no-repeat, no-repeat, repeat;
+    background-size: 100% 100%, 100% 100%, 384px 384px;
     box-shadow:
       inset 0 1px 0 rgb(255 251 242 / 0.72),
       0 10px 26px -12px rgb(3 10 5 / 0.72);
@@ -2137,7 +2156,8 @@
   color: var(--foreground);
   background-color: var(--card);
   background-image: var(--df-surface-suede);
-  background-size: 220px 220px, 100% 100%, 100% 100%, 100% 100%;
+  background-repeat: no-repeat, no-repeat, repeat;
+  background-size: 100% 100%, 100% 100%, 384px 384px;
   border-radius: 1.45rem;
   corner-shape: squircle;
   box-shadow:
@@ -2193,11 +2213,13 @@ body { font-family: var(--font-sans); }
 .df-dashboard .df-finance-module .df-paper { border-radius: 0; corner-shape: initial; box-shadow: none; }
 .df-dashboard .df-finance-module .pd-trend { border: 0; border-top: 1px solid #b8a684; }
 .df-paper .pd-ledger-header {
+  background-color: var(--df-walnut);
   background-image: var(--df-surface-leather);
-  background-size: 180px 180px, 100% 100%, 100% 100%, 100% 100%;
+  background-repeat: no-repeat, no-repeat, repeat;
+  background-size: 100% 100%, 100% 100%, 340px 340px;
   color: var(--df-cream-light);
   border-bottom: 1px solid rgb(36 16 6 / 0.45);
-  box-shadow: inset 0 1px 0 rgb(252 232 204 / 0.22);
+  box-shadow: inset 0 1px 0 rgb(252 232 204 / 0.24);
 }
 .df-paper .pd-ledger-header .pd-section-title, .df-paper .pd-ledger-header > span { color: var(--df-cream-light); }
 .df-paper .pd-ledger-tools .pd-btn, .df-paper .pd-ledger-tools .pd-input { color: #142318; }
@@ -2237,11 +2259,13 @@ body { font-family: var(--font-sans); }
     justify-content: space-between;
     flex-wrap: wrap;
     gap: .65rem;
+    background-color: var(--df-walnut);
     background-image: var(--df-surface-leather);
-    background-size: 180px 180px, 100% 100%, 100% 100%, 100% 100%;
+    background-repeat: no-repeat, no-repeat, repeat;
+    background-size: 100% 100%, 100% 100%, 340px 340px;
     color: var(--df-cream-light);
     border-bottom: 1px solid rgb(36 16 6 / 0.45);
-    box-shadow: inset 0 1px 0 rgb(252 232 204 / 0.22);
+    box-shadow: inset 0 1px 0 rgb(252 232 204 / 0.24);
     padding: .9rem 1.2rem;
   }
   .pd-panel-inset-heading {
@@ -2256,11 +2280,13 @@ body { font-family: var(--font-sans); }
     overflow: hidden;
   }
   .pd-card:not(.df-paper) > .pd-section-header {
+    background-color: var(--df-walnut);
     background-image: var(--df-surface-leather);
-    background-size: 180px 180px, 100% 100%, 100% 100%, 100% 100%;
+    background-repeat: no-repeat, no-repeat, repeat;
+    background-size: 100% 100%, 100% 100%, 340px 340px;
     color: var(--df-cream-light);
     border-bottom: 1px solid rgb(36 16 6 / 0.42);
-    box-shadow: inset 0 1px 0 rgb(252 232 204 / 0.2);
+    box-shadow: inset 0 1px 0 rgb(252 232 204 / 0.22);
     border-radius: 0;
   }
   .pd-btn { min-height: var(--control-height); font-size: .875rem; font-weight: 600; border-radius: 0.9rem; }
